@@ -1089,7 +1089,7 @@ function mount(shell) {
     if (!r) return null;
     const s = STATES[r.state], say = s.say[Math.floor(Math.random() * s.say.length)];
     readAt = Date.now();
-    set({ read: { ...r, say, type: ev?.type || null, emb: ev?.emb || null }, asking: "si", tab: "hablar" });
+    set({ read: { ...r, say, type: ev?.type || null, emb: ev?.emb || null }, asking: "si", tab: ui.tab === "gestos" ? "hablar" : ui.tab });
     log("perro", say);
     if (cfg.voice) aloud(() => speak(`${r.level === "baja" ? "Creo que dice: " : ""}${say}${s.care ? " " + s.tip : ""}`));
     return ui.read;
@@ -1147,7 +1147,7 @@ function mount(shell) {
   }
   const onHide = () => {
     if (document.hidden) {
-      if (ui.rec === "on") cancelRec();
+      if (ui.rec === "on" || ui.rec === "abre") cancelRec();
       if (ear.on) setListening(false);
       stopCam();
     }
@@ -1188,6 +1188,9 @@ function mount(shell) {
       let prev = null;
       while (cam === s) {
         const t = performance.now();
+        if (video.paused) await video.play().catch(() => {
+        });
+        if (cam !== s) break;
         if (video.videoWidth) {
           const r = await eye.look(video);
           if (cam !== s) break;
@@ -1514,7 +1517,7 @@ function mount(shell) {
     const body = React.useRef(null);
     React.useEffect(() => {
       if (body.current) body.current.scrollTop = 0;
-    }, [ui.tab, ui.read]);
+    }, [ui.tab, ui.tab === "hablar" && ui.read]);
     const Tab = TABS.find(([k]) => k === ui.tab)[2];
     return h(
       "div",

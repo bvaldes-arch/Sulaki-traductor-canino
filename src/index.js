@@ -74,7 +74,7 @@ export default function mount(shell) {
     if (!r) return null;
     const s = STATES[r.state], say = s.say[Math.floor(Math.random() * s.say.length)];
     readAt = Date.now();
-    set({ read: { ...r, say, type: ev?.type || null, emb: ev?.emb || null }, asking: 'si', tab: 'hablar' });
+    set({ read: { ...r, say, type: ev?.type || null, emb: ev?.emb || null }, asking: 'si', tab: ui.tab === 'gestos' ? 'hablar' : ui.tab }); // no saca a nadie de un formulario a medias
     log('perro', say);
     if (cfg.voice) aloud(() => speak(`${r.level === 'baja' ? 'Creo que dice: ' : ''}${say}${s.care ? ' ' + s.tip : ''}`));
     return ui.read;
@@ -108,7 +108,7 @@ export default function mount(shell) {
     } catch (e) { console.error('[sulaki]', e); ear.stop(); set({ status: micError(e) }); }
     set({ busy: false, on: !!ear.on });
   }
-  const onHide = () => { if (document.hidden) { if (ui.rec === 'on') cancelRec(); if (ear.on) setListening(false); stopCam(); } };
+  const onHide = () => { if (document.hidden) { if (ui.rec === 'on' || ui.rec === 'abre') cancelRec(); if (ear.on) setListening(false); stopCam(); } };
   document.addEventListener('visibilitychange', onHide);
 
   // ── Cámara: postura, cola y movimiento ────────────────────
@@ -127,6 +127,8 @@ export default function mount(shell) {
       const body = new Body(); let prev = null;
       while (cam === s) {
         const t = performance.now();
+        if (video.paused) await video.play().catch(() => {}); // se pausa al cambiar de pestaña
+        if (cam !== s) break;
         if (video.videoWidth) {
           const r = await eye.look(video); if (cam !== s) break;
           const seen = r.dog > 0.3 ? body.push(t, r.kp, video.videoWidth / video.videoHeight, r.posture) : body.push(t, [], 1, null);
@@ -321,7 +323,7 @@ export default function mount(shell) {
     React.useEffect(() => { subs.add(force); force((n) => n + 1); return () => subs.delete(force); }, []);
     const body = React.useRef(null);
     // Una lectura nueva o un cambio de pestaña se ve desde arriba: un aviso nunca queda cortado.
-    React.useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [ui.tab, ui.read]);
+    React.useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [ui.tab, ui.tab === 'hablar' && ui.read]);
     const Tab = TABS.find(([k]) => k === ui.tab)[2];
     return h('div', { className: 'kimos-sulaki' },
       h('header', { className: 'tc-hd' },
