@@ -1,5 +1,5 @@
 oido.bin: YAMNet (Google, Apache 2.0), convertido a ONNX.
-postura.bin: MobileNetV4 (Google / timm, Apache 2.0) con cabezales propios. Postura: entrenado con DogPoseCV (Apache 2.0). Puntos del cuerpo: entrenado con dog-pose (Ultralytics, AGPL-3.0), derivado de StanfordExtra. Las fotos de ambos vienen de Stanford Dogs / ImageNet.
+postura.bin: MobileNetV4 (Google / timm, Apache 2.0) con cabezales propios. Postura: entrenado con DogPoseCV (Apache 2.0). Puntos del cuerpo: entrenado con dog-pose (Ultralytics, AGPL-3.0), derivado de StanfordExtra. Las fotos de ambos vienen de Stanford Dogs / ImageNet. Raza: 130 clases ajustadas con Stanford Dogs, Open Images V7 (fotos CC BY 2.0), Tsinghua Dogs (CC BY 4.0), Oxford-IIIT Pet (CC BY-SA 4.0) y benni-ben/dog-breeds (Hugging Face, marcado MIT; fuentes sin detallar). No se incluye ninguna foto.
 voz-es.bin: vosk-model-small-es-0.42 (Alpha Cephei, Apache 2.0), sin cambios.
 voz-worker.js: motor de vosk-browser 0.0.8 (Apache 2.0; incluye Vosk, Kaldi y OpenFst), con tres funciones adaptadas para no generar código al ejecutarse (tools/voz-worker.mjs).
 ort.wasm.bundle.min.mjs, ort-wasm-simd-threaded.wasm: ONNX Runtime Web 1.31.1 (Microsoft, MIT).

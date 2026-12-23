@@ -12,7 +12,7 @@ import { EVIDENCE, GRADE, REVIEWED } from './ciencia.js';
 import { MAX_DOGS, blank, clean, cleanDog, empty, live, merge, sign, pack, unpack, accuracy } from './model.js';
 
 // Mantener en sincronía con manifest.json (y con el catálogo raíz).
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.2.0';
 const LEVEL = { baja: [1, 'Confianza baja'], media: [2, 'Confianza media'], alta: [3, 'Confianza alta'] };
 const LOOK_GAP = 6e3; // silencio mínimo entre dos relatos de la cámara: mientras habla no puede oír al perro
 const LOOKS = 5; // cuadros para reconocer la raza
@@ -408,7 +408,7 @@ export default function mount(shell) {
         h('label', { className: 'tc-f' }, 'Raza', h('select', { value: d.breed, 'data-t': 'breed', onChange: (e) => { const b = BREEDS[e.target.value]; edit({ breed: e.target.value, near: '', ...(b ? Object.fromEntries(Object.keys(MORPH).map((k) => [k, b[k]])) : {}) }); } }, h('option', { value: '' }, 'Sin indicar'), Object.entries(BREEDS).map(([k, b]) => h('option', { key: k, value: k }, b.name)))),
         [['size', 'Tamaño'], ['ears', 'Orejas'], ['tail', 'Cola'], ['skull', 'Hocico']].map(([k, t]) => h('label', { key: k, className: 'tc-f' }, t, h('select', { value: d[k], 'data-t': k, onChange: (e) => edit({ [k]: e.target.value }) }, Object.entries(MORPH[k]).map(([v, n]) => h('option', { key: v, value: v }, n)))))),
       d.near && h('p', { className: 'tc-note', 'data-t': 'near' }, `Referencia más cercana: ${BREEDS[d.near].name}.`),
-      BREEDS[d.breed]?.origin && h('p', { className: 'tc-note' }, `${BREEDS[d.breed].name}. Origen: ${BREEDS[d.breed].origin}. Función original: ${BREEDS[d.breed].job}.${CLASSES.includes(d.breed) ? '' : ' La cámara todavía no reconoce esta raza.'}`),
+      BREEDS[d.breed]?.origin && h('p', { className: 'tc-note' }, `${BREEDS[d.breed].name}. Origen: ${BREEDS[d.breed].origin}. Función original: ${BREEDS[d.breed].job}.`),
       limits(d).map((t) => h('p', { key: t, className: 'tc-note' }, t)),
       h('h2', null, 'Palabras que ya conoce'),
       h('p', { className: 'tc-note' }, 'Si usas otra palabra, escríbela. La app dirá la tuya.'),

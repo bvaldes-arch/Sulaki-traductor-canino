@@ -46,7 +46,7 @@ La raza cambia el cuerpo con el que un perro se expresa mucho más que su carác
 | Orejas caídas | Su posición se ve peor (criterio propio) | Pesan la mitad |
 | Hocico chato | Jadeo y ojos más visibles por anatomía (criterio propio) | Esas señales pesan la mitad |
 
-La lista de 47 razas de la app trae origen, función original y cuerpo típico. Son datos de cultura general canina, no de un estudio, y la persona puede corregirlos. La app no atribuye carácter a ninguna raza.
+La lista de 124 razas de la app trae origen, función original y cuerpo típico. Son datos de cultura general canina, no de un estudio, y la persona puede corregirlos. La app no atribuye carácter a ninguna raza.
 
 ## El vínculo humano–perro
 

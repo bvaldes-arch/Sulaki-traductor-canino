@@ -143,7 +143,7 @@ var R = {
 };
 var { mestizo, ...rest } = R;
 var BREEDS = Object.fromEntries([["mestizo", mestizo], ...Object.entries(rest).sort((a, b) => a[1][0].localeCompare(b[1][0], "es"))].map(([id2, [name, origin, job, size, ears, tail, skull]]) => [id2, { name, origin, job, size, ears, tail, skull }]));
-var CLASSES = "chihuahua chin maltes pekines shih cavalier papillon toyterrier ridgeback afgano basset beagle bloodhound bluetick coonhound walker foxhound redbone borzoi lobero galgoitaliano whippet podenco elkhound otterhound saluki deerhound weimaraner pitbull pitbull bedlington borderterrier kerry irlandes norfolk norwich yorkshire foxterrier lakeland sealyham airedale cairn australterrier dandie boston schnauzer schnauzergigante schnauzermediano scottish tibetanterrier silky wheaten westie lhasa flatcoat curly golden labrador chesapeake braco vizsla setter setter setter breton clumber springer springergales cocker sussex spanielagua kuvasz schipperke belga belga briard kelpie komondor bobtail sheltie collie border bouvier rottweiler aleman doberman pinscher suizo bernes appenzeller entlebucher boxer bullmastiff tibetano frances dane sanbernardo husky malamute husky dalmata affenpinscher basenji pug leonberger terranova pirineos samoyedo pomerania chow keeshond grifon corgi cardigan caniche caniche canichegrande xolo".split(" ");
+var CLASSES = "chihuahua chin maltes pekines shih cavalier papillon toyterrier ridgeback afgano basset beagle bloodhound bluetick coonhound walker foxhound redbone borzoi lobero galgoitaliano whippet podenco elkhound otterhound saluki deerhound weimaraner pitbull pitbull bedlington borderterrier kerry irlandes norfolk norwich yorkshire foxterrier lakeland sealyham airedale cairn australterrier dandie boston schnauzer schnauzergigante schnauzermediano scottish tibetanterrier silky wheaten westie lhasa flatcoat curly golden labrador chesapeake braco vizsla setter setter setter breton clumber springer springergales cocker sussex spanielagua kuvasz schipperke belga belga briard kelpie komondor bobtail sheltie collie border bouvier rottweiler aleman doberman pinscher suizo bernes appenzeller entlebucher boxer bullmastiff tibetano frances dane sanbernardo husky malamute husky dalmata affenpinscher basenji pug leonberger terranova pirineos samoyedo pomerania chow keeshond grifon corgi cardigan caniche caniche canichegrande xolo akita australiano bichon bulldog bullterrier cane dogo galgo granjero jack salchicha shiba".split(" ");
 var PITCH = { pequeno: 0.8, mediano: 1, grande: 1.25 };
 var SURE = 0.7;
 var SURE_BODY = 0.8;
@@ -1246,7 +1246,7 @@ function accuracy(samples) {
 var sign = (m) => JSON.stringify([m.dogs, m.samples.map((s) => s.id)]);
 
 // src/index.js
-var APP_VERSION = "1.1.0";
+var APP_VERSION = "1.2.0";
 var LEVEL = { baja: [1, "Confianza baja"], media: [2, "Confianza media"], alta: [3, "Confianza alta"] };
 var LOOK_GAP = 6e3;
 var LOOKS = 5;
@@ -1943,7 +1943,7 @@ function mount(shell) {
         [["size", "Tamaño"], ["ears", "Orejas"], ["tail", "Cola"], ["skull", "Hocico"]].map(([k, t]) => h("label", { key: k, className: "tc-f" }, t, h("select", { value: d[k], "data-t": k, onChange: (e) => edit({ [k]: e.target.value }) }, Object.entries(MORPH[k]).map(([v, n2]) => h("option", { key: v, value: v }, n2)))))
       ),
       d.near && h("p", { className: "tc-note", "data-t": "near" }, `Referencia más cercana: ${BREEDS[d.near].name}.`),
-      BREEDS[d.breed]?.origin && h("p", { className: "tc-note" }, `${BREEDS[d.breed].name}. Origen: ${BREEDS[d.breed].origin}. Función original: ${BREEDS[d.breed].job}.${CLASSES.includes(d.breed) ? "" : " La cámara todavía no reconoce esta raza."}`),
+      BREEDS[d.breed]?.origin && h("p", { className: "tc-note" }, `${BREEDS[d.breed].name}. Origen: ${BREEDS[d.breed].origin}. Función original: ${BREEDS[d.breed].job}.`),
       limits(d).map((t) => h("p", { key: t, className: "tc-note" }, t)),
       h("h2", null, "Palabras que ya conoce"),
       h("p", { className: "tc-note" }, "Si usas otra palabra, escríbela. La app dirá la tuya."),

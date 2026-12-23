@@ -139,19 +139,20 @@ const R = {
 const { mestizo, ...rest } = R; // orden alfabético por nombre, con «mestizo» primero
 export const BREEDS = Object.fromEntries([['mestizo', mestizo], ...Object.entries(rest).sort((a, b) => a[1][0].localeCompare(b[1][0], 'es'))].map(([id, [name, origin, job, size, ears, tail, skull]]) => [id, { name, origin, job, size, ears, tail, skull }]));
 
-// Las 118 clases de perro del modelo de visión, en su orden (ImageNet 151 a 268).
+// Las 130 clases de perro del modelo de visión, en su orden: 118 de ImageNet (151 a 268) y 12 razas añadidas (ml/raza12_*).
 export const CLASSES = ('chihuahua chin maltes pekines shih cavalier papillon toyterrier ridgeback afgano basset beagle bloodhound bluetick coonhound walker foxhound redbone borzoi lobero '
   + 'galgoitaliano whippet podenco elkhound otterhound saluki deerhound weimaraner pitbull pitbull bedlington borderterrier kerry irlandes norfolk norwich yorkshire foxterrier lakeland sealyham '
   + 'airedale cairn australterrier dandie boston schnauzer schnauzergigante schnauzermediano scottish tibetanterrier silky wheaten westie lhasa flatcoat curly golden labrador chesapeake braco '
   + 'vizsla setter setter setter breton clumber springer springergales cocker sussex spanielagua kuvasz schipperke belga belga briard kelpie komondor bobtail sheltie '
   + 'collie border bouvier rottweiler aleman doberman pinscher suizo bernes appenzeller entlebucher boxer bullmastiff tibetano frances dane sanbernardo husky malamute husky '
-  + 'dalmata affenpinscher basenji pug leonberger terranova pirineos samoyedo pomerania chow keeshond grifon corgi cardigan caniche caniche canichegrande xolo').split(' ');
+  + 'dalmata affenpinscher basenji pug leonberger terranova pirineos samoyedo pomerania chow keeshond grifon corgi cardigan caniche caniche canichegrande xolo '
+  + 'akita australiano bichon bulldog bullterrier cane dogo galgo granjero jack salchicha shiba').split(' ');
 
 // Los perros grandes emiten sonidos más graves. Correlación medida en gemidos (Sibiryakova et al. 2021);
 // el factor es una aproximación propia, sin calibrar: normaliza el tono al de un perro mediano.
 export const PITCH = { pequeno: 0.8, mediano: 1, grande: 1.25 };
 
-/** Probabilidades de las 118 clases → razas más parecidas y cuerpo que sugieren. Umbrales medidos (README). */
+/** Probabilidades de las 130 clases → razas más parecidas y cuerpo que sugieren. Umbrales medidos (README). */
 export const SURE = 0.7, SURE_BODY = 0.8;
 export function guess(probs) {
   const by = {}, body = {};

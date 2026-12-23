@@ -80,13 +80,14 @@ test('modelo de dictado: incluido, guardado o descargado, y nunca uno alterado',
   assert.equal(txt(await getModel('l', { get: net({ 'https://x/m': 'bueno' }), box: undefined, model })), 'bueno');
 });
 
-const P = (o) => { const v = new Array(118).fill(0); for (const [k, p] of Object.entries(o)) v[CLASSES.indexOf(k)] = p; return v; };
-test('raza: 118 clases con ficha, parecido y cuerpo sugerido', () => {
-  assert.equal(CLASSES.length, 118); for (const c of CLASSES) assert.ok(BREEDS[c], c);
+const P = (o) => { const v = new Array(CLASSES.length).fill(0); for (const [k, p] of Object.entries(o)) v[CLASSES.indexOf(k)] = p; return v; };
+test('raza: 130 clases con ficha, parecido y cuerpo sugerido', () => {
+  assert.equal(CLASSES.length, 130); assert.deepEqual([...new Set(CLASSES)].sort(), Object.keys(BREEDS).filter((b) => b !== 'mestizo').sort(), 'reconoce todas las razas de la lista');
+  assert.equal(CLASSES[117], 'xolo'); assert.equal(CLASSES[126], 'granjero'); assert.equal(CLASSES[129], 'shiba');
   assert.equal(BREEDS[CLASSES[56]].name, 'Golden Retriever'); assert.equal(CLASSES[84], 'aleman'); assert.equal(CLASSES[103], 'pug'); assert.equal(CLASSES[100], 'dalmata');
   const a = guess(P({ beagle: 0.9, basset: 0.1 })); assert.equal(a.top[0].id, 'beagle'); assert.ok(a.sure); assert.equal(a.body.ears, 'caidas');
   const b = guess(P({ husky: 0.45, corgi: 0.4, basenji: 0.15 })); assert.equal(b.sure, false); assert.equal(b.body.ears, 'erectas'); assert.equal(b.body.tail, null, 'lo dudoso no se rellena');
-  const v = new Array(118).fill(0); v[114] = 0.4; v[115] = 0.4; v[56] = 0.2; assert.ok(Math.abs(guess(v).top[0].p - 0.8) < 1e-9, 'suma las variantes de caniche');
+  const v = new Array(CLASSES.length).fill(0); v[114] = 0.4; v[115] = 0.4; v[56] = 0.2; assert.ok(Math.abs(guess(v).top[0].p - 0.8) < 1e-9, 'suma las variantes de caniche');
   const d = cleanDog({ breed: 'mestizo', near: 'beagle' }); assert.equal(d.near, 'beagle'); assert.equal(cleanDog({ breed: 'pug' }, d).near, ''); assert.equal(cleanDog({ breed: 'mestizo', near: 'toString' }).near, '');
 });
 test('varios perros: solo avisa cuando la raza los distingue', () => {
