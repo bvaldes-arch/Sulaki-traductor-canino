@@ -21,7 +21,7 @@ El perro no nace entendiendo los silbos: los aprende porque cada uno suena siemp
 
 - **Perro → humano.** YAMNet detecta el sonido; se miden tono, ritmo y duración según el tamaño del perro. Un modelo de visión da postura, cola y movimiento. Reglas visibles lo combinan con la situación y con lo que confirmaste antes (`src/engine.js`).
 - **Humano → perro.** Vosk transcribe la grabación en el equipo; la frase se reduce a una de 15 señales (`src/human.js`, `src/sounds.js`). La app nunca reproduce gruñidos ni ladridos.
-- **Evolución.** Cada mes, una tarea busca estudios nuevos y abre un aviso; una persona decide qué cambia ([proceso](investigacion/PROCESO.md)). La base completa está en [investigacion/INVESTIGACION.md](investigacion/INVESTIGACION.md).
+- **Evolución.** Cada mes, una tarea busca estudios nuevos y abre un aviso; una persona decide qué cambia ([proceso](https://github.com/bvaldes-arch/Sulaki-traductor-canino/blob/main/investigacion/PROCESO.md)). La base completa está en [investigacion/INVESTIGACION.md](https://github.com/bvaldes-arch/Sulaki-traductor-canino/blob/main/investigacion/INVESTIGACION.md).
 
 ## Resultados medidos (23-12-2026)
 
