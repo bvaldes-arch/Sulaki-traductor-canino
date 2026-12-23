@@ -15,6 +15,25 @@ export function decide(free, cmd) {
   return { text: f, sure: !!f && free.conf > 0.5 };
 }
 
+// El modelo (38 MB) viaja dentro del APK. En KIMOS no va en el paquete: se descarga una vez de una versión fija
+// del repositorio y se guarda en el equipo. En los dos casos solo se acepta si su huella es exactamente esta.
+export const MODEL = { url: 'https://raw.githubusercontent.com/bvaldes-arch/Sulaki-traductor-canino/b6e6def2777e3d8e6b7fbd7efa49d19bebc28cd8/assets/ia/voz-es.bin', sha: 'cdb0231816a9592087b7790a36cc1c121cb08d95cf04c723ed327cb7d5b2b36f' };
+const BOX = 'sulaki-dictado';
+/** Modelo verificado: incluido, guardado o descargado, en ese orden. */
+export async function getModel(local, { get = fetch, box = globalThis.caches, model = MODEL } = {}) {
+  const good = async (r) => { // null si falta o no es el esperado (un host puede contestar 200 con otra cosa)
+    if (!r?.ok) return null;
+    const b = await r.arrayBuffer(), h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join('');
+    return h === model.sha ? b : null;
+  };
+  let b = await good(await get(local).catch(() => null)); if (b) return b;
+  const store = await box?.open(BOX).catch(() => null);
+  b = await good(await store?.match(model.url).catch(() => null)); if (b) return b;
+  b = await good(await get(model.url, { credentials: 'omit', referrerPolicy: 'no-referrer' })); if (!b) throw new Error('Modelo de dictado no disponible o alterado');
+  await store?.put(model.url, new Response(b.slice(0))).catch(() => {}); // sin espacio: se volverá a descargar
+  return b;
+}
+
 export class Voice {
   constructor(asset) { this.asset = asset; this.n = 0; this.wait = null; }
   load() { return (this.ready ||= this.open().catch((e) => { this.ready = null; this.close(); throw e; })); }
@@ -27,7 +46,9 @@ export class Voice {
     }
     this.w.onmessage = (e) => { if (e.data) this.wait?.ok(e.data); }; this.w.onerror = (e) => this.wait?.fail(new Error(e.message || 'voz-worker'));
     this.w.postMessage({ action: 'set', key: 'logLevel', value: -2 });
-    const r = await this.ask({ action: 'load', modelUrl: abs('ia/voz-es.bin') }, (m) => m.event === 'load' || m.event === 'error', 180e3);
+    const w = this.w, u = URL.createObjectURL(new Blob([await getModel(abs('ia/voz-es.bin'))]));
+    if (this.w !== w || !w) { URL.revokeObjectURL(u); throw new Error('cerrado'); }
+    let r; try { r = await this.ask({ action: 'load', modelUrl: u }, (m) => m.event === 'load' || m.event === 'error', 180e3); } finally { URL.revokeObjectURL(u); }
     if (!r.result) throw new Error(r.error || 'No se pudo cargar el modelo de voz');
   }
   /** Envía un mensaje y espera la respuesta que cumpla `until`; el motor contesta en orden. */

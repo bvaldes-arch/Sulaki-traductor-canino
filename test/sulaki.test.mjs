@@ -1,6 +1,6 @@
 // Lo propio de Sulaki: voz grabada, cuerpo del perro, movimiento, silbos, acierto medido y vigilancia científica.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
-import { INTENTS, intentOf, toDog } from '../src/human.js'; import { decide } from '../src/voice.js';
+import { INTENTS, intentOf, toDog } from '../src/human.js'; import { decide, getModel, MODEL } from '../src/voice.js';
 import { interpret, STATES, GESTURES } from '../src/engine.js'; import { Body, measure, points } from '../src/body.js';
 import { BREEDS, MORPH, NEUTRAL } from '../src/razas.js'; import { SIGNALS, length, trim } from '../src/sounds.js';
 import { accuracy, cleanDog, clean } from '../src/model.js'; import { EVIDENCE, GRADE, REVIEWED } from '../src/ciencia.js';
@@ -66,4 +66,16 @@ test('vigilancia: el texto ajeno no puede inyectar enlaces ni avisos', () => {
   const t = plain('<b>x</b> [clic](https://malo.example) @alguien `rm` \n# título'); assert.ok(!/[<[\]()`#]|https?:|@/.test(t.replace('(a)', ''))|| t.includes('a alguien') || !/\]\(/.test(t));
   const md = report({ since: '2026-01-01', failed: [], total: 1, out: [{ id: 'A', rule: 'r', items: [{ title: 'x](https://malo.example) @yo', doi: '10.1/a', where: 'b', date: '2026-01-02' }] }] }); assert.doesNotMatch(md, /malo\.example\)|@yo/);
 });
-test('el manifiesto declara justo los archivos que hay', () => { const m = JSON.parse(fs.readFileSync('manifest.json')); assert.deepEqual([...m.assets].sort(), fs.readdirSync('assets/ia').map((f) => 'ia/' + f).sort()); assert.ok(toDog('ven').signal === 'ven' && STATES.juego); });
+test('el manifiesto declara justo los archivos que hay', () => { const m = JSON.parse(fs.readFileSync('manifest.json')); assert.deepEqual([...m.assets].sort(), fs.readdirSync('assets/ia').filter((f) => f !== 'voz-es.bin').map((f) => 'ia/' + f).sort()); assert.ok(toDog('ven').signal === 'ven' && STATES.juego); });
+
+test('modelo de dictado: incluido, guardado o descargado, y nunca uno alterado', async () => {
+  const { createHash } = await import('node:crypto'), sha = createHash('sha256').update('bueno').digest('hex'), model = { url: 'https://x/m', sha };
+  assert.equal(MODEL.sha, createHash('sha256').update(fs.readFileSync('assets/ia/voz-es.bin')).digest('hex'));
+  const mem = new Map(), box = { open: async () => ({ match: async (k) => mem.get(k)?.clone(), put: async (k, v) => { mem.set(k, v); } }) }; let calls = [];
+  const net = (o) => async (u) => { calls.push(u); return u in o ? new Response(o[u]) : new Response('no', { status: 404 }); }, txt = (b) => Buffer.from(b).toString();
+  assert.equal(txt(await getModel('l', { get: net({ l: 'bueno' }), box, model })), 'bueno'); assert.deepEqual(calls, ['l']);
+  await assert.rejects(getModel('l', { get: net({ 'https://x/m': 'malo' }), box, model })); assert.equal(mem.size, 0, 'no guarda uno alterado');
+  assert.equal(txt(await getModel('l', { get: net({ l: '<html>', 'https://x/m': 'bueno' }), box, model })), 'bueno');
+  calls = []; assert.equal(txt(await getModel('l', { get: net({}), box, model })), 'bueno'); assert.deepEqual(calls, ['l'], 'la segunda vez no descarga');
+  assert.equal(txt(await getModel('l', { get: net({ 'https://x/m': 'bueno' }), box: undefined, model })), 'bueno');
+});

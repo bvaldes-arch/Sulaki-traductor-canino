@@ -16,7 +16,7 @@ test('contrato mount(shell)', async () => {
   let db = { settings: { ajeno: 1 }, dog: { name: 'Luna', updatedAt: 1 } }, agent, off = 0, titulo;
   const shell = { app: { instanceId: 'i', teamId: 't' }, window: { setTitle: (x) => { titulo = x; } }, notify() {}, assetUrl: (p) => p, loadData: async () => structuredClone(db), saveData: async (d) => { db = structuredClone(d); }, agent: { register: (a) => { agent = a; return () => off++; } } };
   const { default: mount } = await import('../dist/index.js'); const app = mount(shell); await new Promise((r) => setTimeout(r, 20));
-  assert.match(titulo, /Luna/); assert.match(renderToString(React.createElement(app.Component)), /Luna.*v1\.0\.0/s);
+  assert.match(titulo, /Luna/); assert.match(renderToString(React.createElement(app.Component)), /Luna.*v1\.0\.1/s);
   const go = (type, payload) => agent.dispatchAction({ type, payload });
   assert.match((await go('INTERPRET_DOG', { context: 'jugando', gestures: { boca: 'dientes' } })).message, /Pide distancia/);
   assert.equal((await go('INTERPRET_DOG', { context: 'marte' })).success, false); assert.equal((await go('SAY_TO_DOG', {})).success, false); assert.equal((await go('NADA')).success, false);

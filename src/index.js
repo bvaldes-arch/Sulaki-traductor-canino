@@ -11,7 +11,7 @@ import { EVIDENCE, GRADE, REVIEWED } from './ciencia.js';
 import { empty, clean, cleanDog, merge, sign, pack, unpack, accuracy } from './model.js';
 
 // Mantener en sincronía con manifest.json (y con el catálogo raíz).
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.1';
 const LEVEL = { baja: [1, 'Confianza baja'], media: [2, 'Confianza media'], alta: [3, 'Confianza alta'] };
 const LOOK_GAP = 15e3; // tiempo mínimo entre lecturas que nacen solo de la cámara
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -147,9 +147,9 @@ export default function mount(shell) {
   }
 
   // ── Humano → perro ────────────────────────────────────────────────────
-  function tell(text, rec = null) {
+  function tell(text, rec = null, picked = false) {
     const msg = String(text ?? '').trim().slice(0, 200), r = toDog(msg, model.dog); if (!r) return null;
-    lastRec = rec; set({ cue: { ...r, own: !!rec, heard: rec ? msg : '' }, err: '', guess: null }); log('humano', msg); play(r, rec && r.literal ? rec : null);
+    lastRec = rec; set({ cue: { ...r, own: !!rec, heard: rec && !picked ? msg : '' }, err: '', guess: null }); log('humano', msg); play(r, rec && r.literal ? rec : null);
     return r;
   }
   /** Orden fija: silbo propio y después la palabra que ya conoce. Así aprende el silbo por asociación. */
@@ -180,7 +180,7 @@ export default function mount(shell) {
       if (!r.text) set({ err: 'No se entendió el audio. Graba otra vez o escríbelo.' });
       else if (r.sure) tell(r.text, audio);
       else { lastRec = audio; set({ guess: r }); }
-    } catch (e) { console.error('[sulaki]', e); if (alive) set({ err: 'No se pudo traducir el audio en este equipo. Escribe el mensaje.' }); }
+    } catch (e) { console.error('[sulaki]', e); if (alive && id === recId) { lastRec = audio; set({ guess: { pick: true } }); } }
     if (alive && id === recId) set({ rec: '' });
   }
 
@@ -269,8 +269,9 @@ export default function mount(shell) {
           h('div', { className: 'tc-chips' }, chip('Repetir', false, () => play(c, c.literal ? lastRec : null), 'r'), c.own && lastRec && !c.literal && chip('Repetir con mi voz', false, () => play({ ...c, repeat: 1 }, lastRec), 'v'))),
         btn(ui.rec === 'on' ? 'Detener y traducir' : ui.rec === 'traduce' ? 'Traduciendo tu audio…' : ui.rec ? 'Abriendo el micrófono…' : 'Grabar un audio', record, `tc-main${ui.rec === 'on' ? ' tc-rec' : ''}`, { disabled: ui.busy || (!!ui.rec && ui.rec !== 'on'), 'data-t': 'rec' }),
         ui.rec === 'on' && h('p', { className: 'tc-note', role: 'status' }, `Habla ahora. Se detiene a los ${MAX_REC} segundos.`),
-        ui.rec === 'traduce' && !voice.used && h('p', { className: 'tc-note', role: 'status' }, 'La primera vez se prepara el dictado de este equipo y tarda un poco más.'),
-        g && h('div', { className: 'tc-cue' }, h('p', { className: 'tc-kind' }, 'No se oyó bien. ¿Qué dijiste?'), h('div', { className: 'tc-chips' }, [g.maybe, g.text].filter((t, i, a) => t && a.indexOf(t) === i).map((t) => chip(`«${t}»`, false, () => tell(t, lastRec), t)), chip('Grabar otra vez', false, record, '_'))),
+        ui.rec === 'traduce' && !voice.used && h('p', { className: 'tc-note', role: 'status' }, 'La primera vez se prepara el dictado y tarda más. En KIMOS se descargan 38 MB, una sola vez.'),
+        g?.pick && h('div', { className: 'tc-cue' }, h('p', { className: 'tc-kind' }, 'El dictado no está disponible. ¿Qué le dijiste?'), h('p', { className: 'tc-note' }, 'Elige el mensaje. Tu grabación sigue aquí. El dictado necesita internet la primera vez.'), h('div', { className: 'tc-chips' }, INTENTS.map((i) => chip(i.cue, false, () => tell(i.heard[0], lastRec, true), i.id)))),
+        g && !g.pick && h('div', { className: 'tc-cue' }, h('p', { className: 'tc-kind' }, 'No se oyó bien. ¿Qué dijiste?'), h('div', { className: 'tc-chips' }, [g.maybe, g.text].filter((t, i, a) => t && a.indexOf(t) === i).map((t) => chip(`«${t}»`, false, () => tell(t, lastRec), t)), chip('Grabar otra vez', false, record, '_'))),
         h('form', { className: 'tc-row', onSubmit: (e) => { e.preventDefault(); if (tell(txt)) setTxt(''); } },
           h('input', { value: txt, onChange: (e) => setTxt(e.target.value), maxLength: 200, placeholder: 'O escribe algo para tu perro', 'aria-label': 'Mensaje para tu perro', autoComplete: 'off' }),
           h('button', { className: 'tc-btn tc-fit' }, 'Decir')),
@@ -307,7 +308,7 @@ export default function mount(shell) {
       a.n > 0 && h('p', { 'data-t': 'acc' }, `Acierto con ${dogName()}: ${a.hits} de ${a.n}${a.n < 8 ? '. Son pocas respuestas para sacar conclusiones.' : a.cap ? '. Es bajo: por ahora todas las lecturas saldrán con confianza baja.' : '.'}`),
       n > 0 && (ask ? h('div', { className: 'tc-row' }, btn('Cancelar', () => setAsk(false), 'tc-fit'), btn(`Borrar ${n} para todo el equipo`, () => { commit({ ...model, samples: [], clearedAt: Date.now() }); setAsk(false); }, 'tc-danger tc-fit')) : btn('Borrar lo aprendido', () => setAsk(true), 'tc-fit')),
       h('p', { className: 'tc-note' }, 'La app interpreta emociones probables, no pensamientos. No sustituye a un veterinario ni a un educador canino, y no sirve para decidir si es seguro acercarse a un perro.'),
-      h('p', { className: 'tc-note' }, 'El sonido y la imagen del perro se analizan en este equipo y no se envían. Tu grabación también se transcribe aquí y no se guarda. Al confirmar un sonido se guarda en el documento una huella numérica, no el audio. La voz que oyes es la del sistema; en algunos navegadores se genera en internet.'));
+      h('p', { className: 'tc-note' }, 'El sonido y la imagen del perro se analizan en este equipo y no se envían. Tu grabación también se transcribe aquí y no se guarda. En KIMOS, el modelo de dictado se descarga una vez de GitHub; tu voz nunca se envía. Al confirmar un sonido se guarda en el documento una huella numérica, no el audio. La voz que oyes es la del sistema; en algunos navegadores se genera en internet.'));
   }
   function Science() {
     const day = new Date(`${REVIEWED}T12:00:00`).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });

@@ -2,7 +2,7 @@
 
 Traductor e intercomunicador en tiempo real entre perros y personas, por voz y por texto. Un mismo código da la app de KIMOS (`.kapp`) y la de Android (`.apk`).
 
-**Versión actual: 1.0.0**
+**Versión actual: 1.0.1**
 
 > Interpreta, no traduce palabra por palabra: no hay evidencia de que los perros tengan un idioma. No diagnostica, ni sirve para decidir si es seguro que alguien, sobre todo un niño, se acerque a un perro.
 
@@ -38,7 +38,8 @@ El perro no nace entendiendo los silbos: los aprende porque cada uno suena siemp
 ## Seguridad y privacidad
 
 - Sonido, imagen y grabaciones se analizan en el equipo y no se guardan. Al confirmar una lectura se guarda una huella numérica de 1 KB (máximo 120 por perro).
-- El APK no pide permiso de internet. La página lleva una política de contenido estricta: sin código remoto ni generado al vuelo.
+- En KIMOS, el modelo de dictado (38 MB) se descarga una vez de una versión fija de este repositorio y se comprueba su huella SHA-256. Es la única descarga; la voz nunca se envía.
+- El APK lo lleva dentro y no pide permiso de internet. La página lleva una política de contenido estricta: sin código remoto ni generado al vuelo.
 - En el navegador, la voz que oyes es la del sistema; algunos navegadores la generan en internet. La app prefiere una voz instalada.
 
 ## Cómo encaja en KIMOS
@@ -49,7 +50,7 @@ El perro no nace entendiendo los silbos: los aprende porque cada uno suena siemp
 | `shell.config` | Voz y silbos |
 | `shell.documents` | Guardar versión y restaurar |
 | `agent.control` | `INTERPRET_DOG`, `SAY_TO_DOG` y `SET_DOG_PROFILE` |
-| `shell.assetUrl` | Modelos y motores en `assets/ia` (73 MB) |
+| `shell.assetUrl` | Modelos y motores en `assets/ia` (35 MB; 19 MB comprimidos en el `.kapp`) |
 | Tema del host | Sin colores propios: toma la marca de la organización |
 
 No usa `shell.records`, `shell.files`, `shell.ai` ni `shell.chat`.
@@ -59,7 +60,7 @@ No usa `shell.records`, `shell.files`, `shell.ai` ni `shell.chat`.
 ```sh
 npm ci && npm run build && npm test                  # dist/ y host/www/
 (cd android && ./gradlew assembleRelease)             # APK (Android SDK 35)
-node tools/publicar-en-kimos-packages.mjs <clon>     # copia la app a kimos-packages
+node tools/publicar-en-kimos-packages.mjs <clon>     # copia la app a kimos-packages y crea entrega/*.kapp
 npm run vigilar                                      # estudios nuevos
 ```
 
@@ -73,4 +74,5 @@ Cada modelo y motor lleva la suya en `assets/ia/LICENCIA.txt`. Antes de vender h
 
 | Versión | Cambios |
 |---|---|
+| **1.0.1** | El paquete de KIMOS baja de 75 a 19 MB: el modelo de dictado se descarga una sola vez, verificado. Si no se puede, la persona elige el mensaje a mano. |
 | **1.0.0** | Primera versión. |

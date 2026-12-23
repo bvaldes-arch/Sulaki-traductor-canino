@@ -734,6 +734,25 @@ function decide(free, cmd) {
   if (i && cmd.conf >= 0.8) return { text: f || c, sure: false, maybe: c };
   return { text: f, sure: !!f && free.conf > 0.5 };
 }
+var MODEL = { url: "https://raw.githubusercontent.com/bvaldes-arch/Sulaki-traductor-canino/b6e6def2777e3d8e6b7fbd7efa49d19bebc28cd8/assets/ia/voz-es.bin", sha: "cdb0231816a9592087b7790a36cc1c121cb08d95cf04c723ed327cb7d5b2b36f" };
+var BOX = "sulaki-dictado";
+async function getModel(local, { get = fetch, box = globalThis.caches, model = MODEL } = {}) {
+  const good = async (r) => {
+    if (!r?.ok) return null;
+    const b2 = await r.arrayBuffer(), h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", b2))].map((x) => x.toString(16).padStart(2, "0")).join("");
+    return h === model.sha ? b2 : null;
+  };
+  let b = await good(await get(local).catch(() => null));
+  if (b) return b;
+  const store = await box?.open(BOX).catch(() => null);
+  b = await good(await store?.match(model.url).catch(() => null));
+  if (b) return b;
+  b = await good(await get(model.url, { credentials: "omit", referrerPolicy: "no-referrer" }));
+  if (!b) throw new Error("Modelo de dictado no disponible o alterado");
+  await store?.put(model.url, new Response(b.slice(0))).catch(() => {
+  });
+  return b;
+}
 var Voice = class {
   constructor(asset2) {
     this.asset = asset2;
@@ -754,16 +773,26 @@ var Voice = class {
     } catch {
       const r2 = await fetch(abs("ia/voz-worker.js"));
       if (!r2.ok) throw new Error(`voz-worker ${r2.status}`);
-      const u = URL.createObjectURL(new Blob([await r2.text()], { type: "text/javascript" }));
-      this.w = new Worker(u);
-      URL.revokeObjectURL(u);
+      const u2 = URL.createObjectURL(new Blob([await r2.text()], { type: "text/javascript" }));
+      this.w = new Worker(u2);
+      URL.revokeObjectURL(u2);
     }
     this.w.onmessage = (e) => {
       if (e.data) this.wait?.ok(e.data);
     };
     this.w.onerror = (e) => this.wait?.fail(new Error(e.message || "voz-worker"));
     this.w.postMessage({ action: "set", key: "logLevel", value: -2 });
-    const r = await this.ask({ action: "load", modelUrl: abs("ia/voz-es.bin") }, (m) => m.event === "load" || m.event === "error", 18e4);
+    const w = this.w, u = URL.createObjectURL(new Blob([await getModel(abs("ia/voz-es.bin"))]));
+    if (this.w !== w || !w) {
+      URL.revokeObjectURL(u);
+      throw new Error("cerrado");
+    }
+    let r;
+    try {
+      r = await this.ask({ action: "load", modelUrl: u }, (m) => m.event === "load" || m.event === "error", 18e4);
+    } finally {
+      URL.revokeObjectURL(u);
+    }
     if (!r.result) throw new Error(r.error || "No se pudo cargar el modelo de voz");
   }
   /** Envía un mensaje y espera la respuesta que cumpla `until`; el motor contesta en orden. */
@@ -1008,7 +1037,7 @@ function accuracy(samples) {
 var sign = (m) => JSON.stringify([m.dog, m.clearedAt, m.samples.map((s) => s.id)]);
 
 // src/index.js
-var APP_VERSION = "1.0.0";
+var APP_VERSION = "1.0.1";
 var LEVEL = { baja: [1, "Confianza baja"], media: [2, "Confianza media"], alta: [3, "Confianza alta"] };
 var LOOK_GAP = 15e3;
 var newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
@@ -1212,11 +1241,11 @@ function mount(shell) {
       set({ cam: false, camText: e.name === "NotAllowedError" ? "Sin permiso para usar la cámara. Marca los gestos a mano." : "La cámara no está disponible. Marca los gestos a mano." });
     }
   }
-  function tell(text2, rec = null) {
+  function tell(text2, rec = null, picked = false) {
     const msg = String(text2 ?? "").trim().slice(0, 200), r = toDog(msg, model.dog);
     if (!r) return null;
     lastRec = rec;
-    set({ cue: { ...r, own: !!rec, heard: rec ? msg : "" }, err: "", guess: null });
+    set({ cue: { ...r, own: !!rec, heard: rec && !picked ? msg : "" }, err: "", guess: null });
     log("humano", msg);
     play(r, rec && r.literal ? rec : null);
     return r;
@@ -1270,7 +1299,10 @@ function mount(shell) {
       }
     } catch (e) {
       console.error("[sulaki]", e);
-      if (alive) set({ err: "No se pudo traducir el audio en este equipo. Escribe el mensaje." });
+      if (alive && id2 === recId) {
+        lastRec = audio;
+        set({ guess: { pick: true } });
+      }
     }
     if (alive && id2 === recId) set({ rec: "" });
   }
@@ -1419,8 +1451,9 @@ function mount(shell) {
         ),
         btn(ui.rec === "on" ? "Detener y traducir" : ui.rec === "traduce" ? "Traduciendo tu audio…" : ui.rec ? "Abriendo el micrófono…" : "Grabar un audio", record, `tc-main${ui.rec === "on" ? " tc-rec" : ""}`, { disabled: ui.busy || !!ui.rec && ui.rec !== "on", "data-t": "rec" }),
         ui.rec === "on" && h("p", { className: "tc-note", role: "status" }, `Habla ahora. Se detiene a los ${MAX_REC} segundos.`),
-        ui.rec === "traduce" && !voice.used && h("p", { className: "tc-note", role: "status" }, "La primera vez se prepara el dictado de este equipo y tarda un poco más."),
-        g && h("div", { className: "tc-cue" }, h("p", { className: "tc-kind" }, "No se oyó bien. ¿Qué dijiste?"), h("div", { className: "tc-chips" }, [g.maybe, g.text].filter((t, i, a) => t && a.indexOf(t) === i).map((t) => chip(`«${t}»`, false, () => tell(t, lastRec), t)), chip("Grabar otra vez", false, record, "_"))),
+        ui.rec === "traduce" && !voice.used && h("p", { className: "tc-note", role: "status" }, "La primera vez se prepara el dictado y tarda más. En KIMOS se descargan 38 MB, una sola vez."),
+        g?.pick && h("div", { className: "tc-cue" }, h("p", { className: "tc-kind" }, "El dictado no está disponible. ¿Qué le dijiste?"), h("p", { className: "tc-note" }, "Elige el mensaje. Tu grabación sigue aquí. El dictado necesita internet la primera vez."), h("div", { className: "tc-chips" }, INTENTS.map((i) => chip(i.cue, false, () => tell(i.heard[0], lastRec, true), i.id)))),
+        g && !g.pick && h("div", { className: "tc-cue" }, h("p", { className: "tc-kind" }, "No se oyó bien. ¿Qué dijiste?"), h("div", { className: "tc-chips" }, [g.maybe, g.text].filter((t, i, a) => t && a.indexOf(t) === i).map((t) => chip(`«${t}»`, false, () => tell(t, lastRec), t)), chip("Grabar otra vez", false, record, "_"))),
         h(
           "form",
           { className: "tc-row", onSubmit: (e) => {
@@ -1492,7 +1525,7 @@ function mount(shell) {
         setAsk(false);
       }, "tc-danger tc-fit")) : btn("Borrar lo aprendido", () => setAsk(true), "tc-fit")),
       h("p", { className: "tc-note" }, "La app interpreta emociones probables, no pensamientos. No sustituye a un veterinario ni a un educador canino, y no sirve para decidir si es seguro acercarse a un perro."),
-      h("p", { className: "tc-note" }, "El sonido y la imagen del perro se analizan en este equipo y no se envían. Tu grabación también se transcribe aquí y no se guarda. Al confirmar un sonido se guarda en el documento una huella numérica, no el audio. La voz que oyes es la del sistema; en algunos navegadores se genera en internet.")
+      h("p", { className: "tc-note" }, "El sonido y la imagen del perro se analizan en este equipo y no se envían. Tu grabación también se transcribe aquí y no se guarda. En KIMOS, el modelo de dictado se descarga una vez de GitHub; tu voz nunca se envía. Al confirmar un sonido se guarda en el documento una huella numérica, no el audio. La voz que oyes es la del sistema; en algunos navegadores se genera en internet.")
     );
   }
   function Science() {
