@@ -1,8 +1,8 @@
 {
   "id": "sulaki-traductor-canino",
   "name": "Sulaki Traductor Canino",
-  "version": "1.0.1",
-  "description": "Traductor e intercomunicador en tiempo real entre perros y personas. Escucha ladridos, gemidos y gruñidos, mira la postura, la cola y el movimiento, y dice en voz y texto el estado probable del perro, con su confianza y sus motivos. En sentido contrario, escribe o graba un audio y lo convierte en un silbo propio, una palabra, un tono y un gesto que el perro puede aprender. Se ajusta a la raza, al cuerpo y a cada perro, y muestra cuánto acierta con él. Todo se analiza en el equipo. No diagnostica ni sustituye a un veterinario.",
+  "version": "1.1.0",
+  "description": "Traductor e intercomunicador en tiempo real entre perros y personas. Escucha ladridos, gemidos y gruñidos, mira la postura, la cola y el movimiento, y cuenta en voz alta y en texto lo que hace el perro y lo que probablemente quiere decir, con su confianza y sus motivos. Admite varios perros, y reconoce por la cámara o una foto la raza o la referencia más cercana entre 112. En sentido contrario, escribe o graba un audio y lo convierte en un silbo propio, una palabra, un tono y un gesto que el perro puede aprender. Todo se analiza en el equipo. No diagnostica ni sustituye a un veterinario.",
   "icon": "🐕",
   "author": "kimos",
   "entry": "dist/index.js",

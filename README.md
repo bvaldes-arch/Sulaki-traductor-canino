@@ -2,7 +2,7 @@
 
 Traductor e intercomunicador en tiempo real entre perros y personas, por voz y por texto. Un mismo código da la app de KIMOS (`.kapp`) y la de Android (`.apk`).
 
-**Versión actual: 1.0.1**
+**Versión actual: 1.1.0**
 
 > Interpreta, no traduce palabra por palabra: no hay evidencia de que los perros tengan un idioma. No diagnostica, ni sirve para decidir si es seguro que alguien, sobre todo un niño, se acerque a un perro.
 
@@ -10,9 +10,9 @@ Traductor e intercomunicador en tiempo real entre perros y personas, por voz y p
 
 | Pestaña | Qué hace |
 |---|---|
-| **Conversar** | «Escuchar» y «Mirar» funcionan a la vez: dice en voz alta y en texto cómo está el perro, con su confianza y sus motivos. Tú escribes o grabas un audio, y suena como silbo propio, palabra y tono, con el gesto que debes hacer |
+| **Conversar** | «Escuchar» y «Mirar» funcionan a la vez: cuenta en voz alta y en texto lo que hace el perro y lo que puede significar («Luna mueve la cola y está de pie. Puede que diga…»), con su confianza y sus motivos. Tú escribes o grabas un audio, y suena como silbo propio, palabra y tono, con el gesto que debes hacer |
 | **Gestos** | Marcar a mano lo que la cámara no reconoce: orejas, boca, mirada y reverencia |
-| **Mi perro** | Nombre, edad, raza y cuerpo, palabras que ya conoce, y cuánto acierta la app con él |
+| **Mis perros** | Hasta 12 perros, cada uno con su nombre, sexo, edad, raza, cuerpo, palabras y aprendizaje. La cámara o una foto dan la raza o la referencia más cercana |
 | **Ciencia** | En qué estudio se apoya cada regla y con qué solidez |
 
 El perro no nace entendiendo los silbos: los aprende porque cada uno suena siempre igual, justo antes de una palabra que ya conoce.
@@ -20,6 +20,9 @@ El perro no nace entendiendo los silbos: los aprende porque cada uno suena siemp
 ## Cómo funciona
 
 - **Perro → humano.** YAMNet detecta el sonido; se miden tono, ritmo y duración según el tamaño del perro. Un modelo de visión da postura, cola y movimiento. Reglas visibles lo combinan con la situación y con lo que confirmaste antes (`src/engine.js`).
+- **Relato.** Cuenta los cambios, no cada cuadro. Mientras habla no escucha, así que deja al menos 6 segundos entre dos relatos de la cámara y espera si el perro está sonando (`src/relato.js`).
+- **Raza y cuerpo.** El mismo modelo de visión compara al perro con 112 razas. Si no está seguro, dice «referencia más cercana». Orejas, cola, hocico y tamaño se deducen de todas las razas parecidas, y lo dudoso no se rellena (`src/razas.js`).
+- **Varios perros.** Si sus razas se distinguen, avisa cuando la cámara parece ver a otro. Nunca cambia sin preguntar.
 - **Humano → perro.** Vosk transcribe la grabación en el equipo; la frase se reduce a una de 15 señales (`src/human.js`, `src/sounds.js`). La app nunca reproduce gruñidos ni ladridos.
 - **Evolución.** Cada mes, una tarea busca estudios nuevos y abre un aviso; una persona decide qué cambia ([proceso](https://github.com/bvaldes-arch/Sulaki-traductor-canino/blob/main/investigacion/PROCESO.md)). La base completa está en [investigacion/INVESTIGACION.md](https://github.com/bvaldes-arch/Sulaki-traductor-canino/blob/main/investigacion/INVESTIGACION.md).
 
@@ -31,13 +34,18 @@ El perro no nace entendiendo los silbos: los aprende porque cada uno suena siemp
 | Situación solo por sonido, 8 opciones (Barkopedia, 500 clips) | 25 % | 12,5 % azar; 19 % la más común |
 | Postura por cámara, 4 opciones (24 razas no vistas) | 72 %; 87 % cuando está segura | 38 % la más común |
 | Cola alta / cola baja, por cuadro (22 razas no vistas) | 84 % / 78 % cuando lo dice | – |
+| Raza por foto (Oxford-IIIT Pet, 21 razas, 2.207 fotos) | 84 % a la primera; 96 % entre las tres primeras; 96 % cuando dice «se parece mucho» | – |
+| Cuerpo de un perro de raza desconocida (misma muestra, con su raza oculta): orejas / hocico / cola / tamaño | 87 / 89 / 80 / 65 %; cuando está segura, 94 / 94 / 92 / 81 % | 69 / 88 / 73 / 49 % la más común |
+| Avisar de que la cámara ve a otro perro de distinta raza | 83 %; ningún falso aviso en la muestra | – |
 | Audio grabado → intención (72 voces sintéticas) | 93 % en limpio; 71 % con ruido fuerte | – |
+
+**Límites de la raza:** no reconoce 12 razas de la lista, entre ellas Shiba, Akita, Jack Russell, Teckel, Pastor australiano y Terrier chileno; para ellas da la más parecida. Medido con 3 razas que no conoce, el 24 % de las fotos recibió un «se parece mucho» equivocado. No es una prueba genética.
 
 **Sin validar todavía:** la interpretación final con perros reales, el meneo y el ir y venir con vídeo real, y el audio con voces humanas. Por eso, solo con sonido, la confianza nunca pasa de «baja», y la app baja la suya si falla a menudo con tu perro.
 
 ## Seguridad y privacidad
 
-- Sonido, imagen y grabaciones se analizan en el equipo y no se guardan. Al confirmar una lectura se guarda una huella numérica de 1 KB (máximo 120 por perro).
+- Sonido, imagen, fotos y grabaciones se analizan en el equipo y no se guardan. Al confirmar una lectura se guarda una huella numérica de 1 KB (máximo 120 por perro y 360 en total).
 - En KIMOS, el modelo de dictado (38 MB) se descarga una vez de una versión fija de este repositorio y se comprueba su huella SHA-256. Es la única descarga; la voz nunca se envía.
 - El APK lo lleva dentro y no pide permiso de internet. La página lleva una política de contenido estricta: sin código remoto ni generado al vuelo.
 - En el navegador, la voz que oyes es la del sistema; algunos navegadores la generan en internet. La app prefiere una voz instalada.
@@ -46,10 +54,10 @@ El perro no nace entendiendo los silbos: los aprende porque cada uno suena siemp
 
 | Capacidad | Uso |
 |---|---|
-| `saveData` / `loadData` | Un documento por perro. Lee, fusiona y escribe: dos personas pueden confirmar a la vez |
+| `saveData` / `loadData` | Un documento con uno o varios perros. Lee, fusiona y escribe: dos personas pueden confirmar a la vez. Los documentos 1.0 se convierten solos |
 | `shell.config` | Voz y silbos |
 | `shell.documents` | Guardar versión y restaurar |
-| `agent.control` | `INTERPRET_DOG`, `SAY_TO_DOG` y `SET_DOG_PROFILE` |
+| `agent.control` | `INTERPRET_DOG`, `SAY_TO_DOG`, `SET_DOG_PROFILE` y `ADD_DOG` |
 | `shell.assetUrl` | Modelos y motores en `assets/ia` (35 MB; 19 MB comprimidos en el `.kapp`) |
 | Tema del host | Sin colores propios: toma la marca de la organización |
 
@@ -68,11 +76,12 @@ npm run vigilar                                      # estudios nuevos
 
 ## Licencias
 
-Cada modelo y motor lleva la suya en `assets/ia/LICENCIA.txt`. Antes de vender hace falta revisión legal: las fotos de entrenamiento derivan de Stanford Dogs / ImageNet, y los puntos del cuerpo se entrenaron con dog-pose (AGPL-3.0). Barkopedia, EmotionalCanines y ESC-50 solo se usaron para medir.
+Cada modelo y motor lleva la suya en `assets/ia/LICENCIA.txt`. Antes de vender hace falta revisión legal: las fotos de entrenamiento derivan de Stanford Dogs / ImageNet, y los puntos del cuerpo se entrenaron con dog-pose (AGPL-3.0). Barkopedia, EmotionalCanines, ESC-50 y Oxford-IIIT Pet solo se usaron para medir.
 
 ## Historial
 
 | Versión | Cambios |
 |---|---|
+| **1.1.0** | Varios perros, raza o referencia más cercana por cámara o foto, y relato en voz alta de movimientos, gestos y sonidos. |
 | **1.0.1** | El paquete de KIMOS baja de 75 a 19 MB: el modelo de dictado se descarga una sola vez, verificado. Si no se puede, la persona elige el mensaje a mano. |
 | **1.0.0** | Primera versión. |

@@ -24,6 +24,13 @@ export function measure(kp, aspect = 1) {
   const t = at(TIP, SEE_TIP);
   return { L, x: (b.x + e.x) / 2, side: Math.abs(b.x - e.x) / L, tail: t ? (b.y - t.y) / L : null, tipx: t ? (t.x - b.x) / L : null };
 }
+/** Recuadro cuadrado alrededor del perro, en píxeles: con él se reconoce mejor la raza. Null si se ven pocos puntos. */
+export function around(kp, w, h) {
+  const k = kp.filter((p) => p[2] > 0.35); if (k.length < 5) return null;
+  const x = k.map((p) => p[0] * w), y = k.map((p) => p[1] * h), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y);
+  const l = Math.min(Math.max(x1 - x0, y1 - y0) * 1.5, Math.max(w, h)) / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const a = Math.max(0, cx - l), b = Math.max(0, cy - l); return [a, b, Math.min(w, cx + l) - a, Math.min(h, cy + l) - b];
+}
 const med = (a) => { const s = [...a].sort((x, y) => x - y); return s[s.length >> 1]; };
 /** Cambios de sentido con recorrido mayor que `min`: ignora el temblor de la medida. */
 export function turns(v, min) {

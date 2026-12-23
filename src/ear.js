@@ -1,6 +1,6 @@
 // Oído y vista en tiempo real. Oído: micrófono → YAMNet → segmentación → análisis de cada vocalización.
 // El mismo micrófono sirve para grabar el mensaje de la persona sin dejar de escuchar al perro.
-import { points } from './body.js';
+import { points, around } from './body.js';
 import { analyze, SR } from './dsp.js';
 import { dogScore, speechScore, soundType } from './engine.js';
 
@@ -94,14 +94,21 @@ export class Ear {
 const CLS = ['lying', 'sitting', 'standing', null], S = 224;
 export class Eye {
   async load() { return (this.net ||= load('postura').catch((e) => { this.net = null; throw e; })); }
-  async look(src) {
+  /** Un cuadro cada vez: la cámara y una foto pueden pedirlo a la vez. */
+  look(src, box) { const r = (this.q || Promise.resolve()).then(() => this.see(src, box)); this.q = r.catch(() => {}); return r; }
+  /** Raza: segunda mirada, recortada alrededor del perro. Null si no se ve un perro. */
+  async breed(src, w, h, first = null) {
+    const r = first || (await this.look(src)); if (r.dog <= 0.3) return null;
+    const b = around(r.kp, w, h), c = b && (await this.look(src, b)); return Array.from(c && c.dog > 0.3 ? c.breed : r.breed);
+  }
+  async see(src, box) {
     const c = (this.c ||= Object.assign(document.createElement('canvas'), { width: S, height: S }));
-    const g = (this.g ||= c.getContext('2d', { willReadFrequently: true })); g.drawImage(src, 0, 0, S, S);
+    const g = (this.g ||= c.getContext('2d', { willReadFrequently: true })); if (box) g.drawImage(src, ...box, 0, 0, S, S); else g.drawImage(src, 0, 0, S, S);
     const d = g.getImageData(0, 0, S, S).data, x = (this.x ||= new Float32Array(3 * S * S)), P = S * S;
     const mu = [0.485, 0.456, 0.406], sd = [0.229, 0.224, 0.225];
     for (let i = 0; i < P; i++) for (let k = 0; k < 3; k++) x[k * P + i] = (d[i * 4 + k] / 255 - mu[k]) / sd[k];
     const r = await (await this.load()).run({ pixel_values: new ort.Tensor('float32', x, [1, 3, S, S]) });
     const p = [...r.posture.data], b = p.indexOf(Math.max(...p)), dog = r.dog.data[0];
-    return { dog, posture: dog > 0.3 && p[b] > 0.7 ? CLS[b] : null, p: p[b], kp: points(r.heat.data) };
+    return { dog, posture: dog > 0.3 && p[b] > 0.7 ? CLS[b] : null, p: p[b], kp: points(r.heat.data), breed: r.breed.data };
   }
 }

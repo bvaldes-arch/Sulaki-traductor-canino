@@ -1,9 +1,9 @@
 // Lo propio de Sulaki: voz grabada, cuerpo del perro, movimiento, silbos, acierto medido y vigilancia científica.
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { INTENTS, intentOf, toDog } from '../src/human.js'; import { decide, getModel, MODEL } from '../src/voice.js';
-import { interpret, STATES, GESTURES } from '../src/engine.js'; import { Body, measure, points } from '../src/body.js';
-import { BREEDS, MORPH, NEUTRAL } from '../src/razas.js'; import { SIGNALS, length, trim } from '../src/sounds.js';
-import { accuracy, cleanDog, clean } from '../src/model.js'; import { EVIDENCE, GRADE, REVIEWED } from '../src/ciencia.js';
+import { interpret, STATES, GESTURES } from '../src/engine.js'; import { Body, measure, points, around } from '../src/body.js';
+import { BREEDS, CLASSES, MORPH, NEUTRAL, guess, another } from '../src/razas.js'; import { SIGNALS, length, trim } from '../src/sounds.js';
+import { accuracy, blank, cleanDog, clean } from '../src/model.js'; import { News, PARTS, scene, tellReading, tellPose } from '../src/relato.js'; import { EVIDENCE, GRADE, REVIEWED } from '../src/ciencia.js';
 import { plain, report } from '../tools/vigilar-ciencia.mjs';
 
 test('cada frase del dictado lleva a su intención', () => { for (const i of INTENTS) for (const h of i.heard) assert.equal(intentOf(h)?.id, i.id, h); });
@@ -78,4 +78,36 @@ test('modelo de dictado: incluido, guardado o descargado, y nunca uno alterado',
   assert.equal(txt(await getModel('l', { get: net({ l: '<html>', 'https://x/m': 'bueno' }), box, model })), 'bueno');
   calls = []; assert.equal(txt(await getModel('l', { get: net({}), box, model })), 'bueno'); assert.deepEqual(calls, ['l'], 'la segunda vez no descarga');
   assert.equal(txt(await getModel('l', { get: net({ 'https://x/m': 'bueno' }), box: undefined, model })), 'bueno');
+});
+
+const P = (o) => { const v = new Array(118).fill(0); for (const [k, p] of Object.entries(o)) v[CLASSES.indexOf(k)] = p; return v; };
+test('raza: 118 clases con ficha, parecido y cuerpo sugerido', () => {
+  assert.equal(CLASSES.length, 118); for (const c of CLASSES) assert.ok(BREEDS[c], c);
+  assert.equal(BREEDS[CLASSES[56]].name, 'Golden Retriever'); assert.equal(CLASSES[84], 'aleman'); assert.equal(CLASSES[103], 'pug'); assert.equal(CLASSES[100], 'dalmata');
+  const a = guess(P({ beagle: 0.9, basset: 0.1 })); assert.equal(a.top[0].id, 'beagle'); assert.ok(a.sure); assert.equal(a.body.ears, 'caidas');
+  const b = guess(P({ husky: 0.45, corgi: 0.4, basenji: 0.15 })); assert.equal(b.sure, false); assert.equal(b.body.ears, 'erectas'); assert.equal(b.body.tail, null, 'lo dudoso no se rellena');
+  const v = new Array(118).fill(0); v[114] = 0.4; v[115] = 0.4; v[56] = 0.2; assert.ok(Math.abs(guess(v).top[0].p - 0.8) < 1e-9, 'suma las variantes de caniche');
+  const d = cleanDog({ breed: 'mestizo', near: 'beagle' }); assert.equal(d.near, 'beagle'); assert.equal(cleanDog({ breed: 'pug' }, d).near, ''); assert.equal(cleanDog({ breed: 'mestizo', near: 'toString' }).near, '');
+});
+test('varios perros: solo avisa cuando la raza los distingue', () => {
+  const l = { ...blank('l'), breed: 'golden' }, t = { ...blank('t'), breed: 'beagle' }, m = { ...blank('m'), breed: 'mestizo' }, p = P({ beagle: 0.9, golden: 0.02 });
+  assert.equal(another(p, [l, t, m], l).id, 't'); assert.equal(another(p, [l, t], t), null); assert.equal(another(p, [m, t], m), null); assert.equal(another(P({ beagle: 0.5, golden: 0.3 }), [l, t], l), null); assert.equal(another(p, [l, t, { ...t, id: 'u' }], l), null, 'dos iguales: no adivina');
+});
+test('recuadro del perro dentro de la imagen', () => {
+  const k = Array.from({ length: 24 }, (_, i) => [0.4 + (i % 5) * 0.05, 0.5 + (i % 3) * 0.05, 0.9]), [x, y, w, h] = around(k, 640, 480);
+  assert.ok(x >= 0 && y >= 0 && x + w <= 640 && y + h <= 480 && w > 128 && w < 260); assert.equal(around(k.slice(0, 3), 640, 480), null);
+});
+test('relato: cuenta lo que ve y oye, y separa hecho de interpretación', () => {
+  const L = { ...blank('l'), name: 'Luna', sex: 'hembra' }, f = { f0: 900, harm: 0.7, bursts: 5, gap: 0.2, burstLen: 0.2, maxBurst: 0.3 };
+  assert.equal(scene(L, { type: 'ladrido', feats: f, gestures: { movimiento: 'cola', postura: 'standing' } }), 'Luna ladra muy seguido con tono agudo, mueve la cola y está de pie.');
+  assert.equal(scene({ ...L, sex: '', name: '' }, { gestures: { postura: 'lying' } }), 'Tu perro está tumbado.'); assert.match(tellPose(L, 'sitting'), /^Luna está sentada\. /);
+  assert.equal(scene(L, {}), '');
+  const g = { cola: 'baja', cuerpo: 'encogido' }, r = interpret({ gestures: g, dog: L }), t = tellReading(L, { ...r, say: 'Esto me asusta.' }, { gestures: g }); assert.match(t, /^Luna se encoge o tiembla y lleva la cola baja\. (Puede que diga|Creo que dice|Dice): Esto me asusta\./);
+  const z = { boca: 'dientes' }; assert.match(tellReading(L, { ...interpret({ gestures: z }), say: 'Déjame.' }, { gestures: z }), /Aléjate/, 'lo que pide cuidado dice qué hacer');
+  for (const [k, v] of Object.entries(GESTURES)) assert.deepEqual(Object.keys(PARTS[k]).sort(), Object.keys(v.o).sort(), k);
+});
+test('relato: ni parpadeos ni repeticiones', () => {
+  const n = new News(), s = { postura: 'lying' }; assert.deepEqual(n.fresh(s, 0), []); assert.deepEqual(n.fresh(s, 1300), ['postura']); n.mark(s, 1300); assert.deepEqual(n.fresh(s, 90000), [], 'no repite mientras sigue igual');
+  assert.deepEqual(n.fresh({ ...s, cola: 'alta' }, 90100), ['cola']); n.mark({ cola: 'alta' }, 90100); n.fresh(s, 90200); assert.deepEqual(n.fresh({ ...s, cola: 'alta' }, 90300), [], 'un hueco breve no es noticia');
+  n.fresh(s, 130000); assert.deepEqual(n.fresh({ ...s, cola: 'alta' }, 131000), ['cola'], 'si vuelve más tarde, sí'); assert.deepEqual(n.fresh({ ...s, cola: 'baja' }, 131100), ['cola']);
 });

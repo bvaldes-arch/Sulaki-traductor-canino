@@ -58,12 +58,115 @@ const R = {
   setter: ['Setter o pointer', 'Reino Unido', 'muestra de aves', G, C, N, N],
   westie: ['West Highland Terrier', 'Reino Unido', 'control de roedores', S, E, N, N],
   yorkshire: ['Yorkshire Terrier', 'Reino Unido', 'control de roedores', S, E, N, N],
+  afgano: ['Lebrel afgano', 'Afganistán', 'caza a la carrera', G, C, N, N],
+  affenpinscher: ['Affenpinscher', 'Alemania', 'control de roedores', S, E, N, X],
+  airedale: ['Airedale Terrier', 'Reino Unido', 'caza y trabajo', M, C, N, N],
+  appenzeller: ['Boyero de Appenzell', 'Suiza', 'pastoreo y tiro', M, C, K, N],
+  australterrier: ['Terrier australiano', 'Australia', 'control de roedores', S, E, N, N],
+  basenji: ['Basenji', 'África central', 'caza', M, E, K, N],
+  bedlington: ['Bedlington Terrier', 'Reino Unido', 'control de roedores', S, C, N, N],
+  bernes: ['Boyero de Berna', 'Suiza', 'tiro y ganado', G, C, N, N],
+  bloodhound: ['Bloodhound', 'Bélgica y Reino Unido', 'rastreo', G, C, N, N],
+  bluetick: ['Coonhound bluetick', 'Estados Unidos', 'rastreo', G, C, N, N],
+  bobtail: ['Bobtail (antiguo pastor inglés)', 'Reino Unido', 'pastoreo', G, C, T, N],
+  borderterrier: ['Border Terrier', 'Reino Unido', 'caza en madriguera', S, C, N, N],
+  borzoi: ['Borzoi (galgo ruso)', 'Rusia', 'caza a la carrera', G, C, N, N],
+  bouvier: ['Boyero de Flandes', 'Bélgica y Francia', 'pastoreo de vacas', G, C, N, N],
+  braco: ['Braco alemán de pelo corto', 'Alemania', 'muestra de aves', G, C, N, N],
+  breton: ['Bretón', 'Francia', 'muestra de aves', M, C, T, N],
+  briard: ['Pastor de Brie', 'Francia', 'pastoreo', G, C, N, N],
+  bullmastiff: ['Bullmastiff', 'Reino Unido', 'guarda', G, C, N, X],
+  cairn: ['Cairn Terrier', 'Reino Unido', 'control de roedores', S, E, N, N],
+  canichegrande: ['Caniche grande', 'Francia', 'cobro en agua', G, C, N, N],
+  cardigan: ['Corgi galés de Cardigan', 'Reino Unido', 'pastoreo de vacas', M, E, N, N],
+  cavalier: ['Cavalier King Charles', 'Reino Unido', 'compañía', S, C, N, N],
+  chesapeake: ['Retriever de Chesapeake', 'Estados Unidos', 'cobro en agua', G, C, N, N],
+  chin: ['Chin japonés', 'Japón', 'compañía', S, C, K, X],
+  clumber: ['Clumber Spaniel', 'Reino Unido', 'caza en matorral', G, C, N, N],
+  coonhound: ['Coonhound negro y fuego', 'Estados Unidos', 'rastreo', G, C, N, N],
+  curly: ['Retriever de pelo rizado', 'Reino Unido', 'cobro en agua', G, C, N, N],
+  dandie: ['Dandie Dinmont Terrier', 'Reino Unido', 'caza en madriguera', S, C, N, N],
+  deerhound: ['Lebrel escocés', 'Reino Unido', 'caza a la carrera', G, C, N, N],
+  elkhound: ['Elkhound noruego', 'Noruega', 'caza del alce', M, E, K, N],
+  entlebucher: ['Boyero de Entlebuch', 'Suiza', 'pastoreo de vacas', M, C, N, N],
+  flatcoat: ['Retriever de pelo liso', 'Reino Unido', 'cobro', G, C, N, N],
+  foxhound: ['Foxhound inglés', 'Reino Unido', 'caza en jauría', G, C, N, N],
+  galgoitaliano: ['Galgo italiano', 'Mediterráneo', 'compañía', S, C, N, N],
+  grifon: ['Grifón de Bruselas', 'Bélgica', 'control de roedores', S, C, N, X],
+  irlandes: ['Terrier irlandés', 'Irlanda', 'control de roedores', M, C, N, N],
+  keeshond: ['Keeshond', 'Países Bajos', 'guarda de barcazas', M, E, K, N],
+  kelpie: ['Kelpie australiano', 'Australia', 'pastoreo', M, E, N, N],
+  kerry: ['Kerry Blue Terrier', 'Irlanda', 'granja y control de roedores', M, C, N, N],
+  komondor: ['Komondor', 'Hungría', 'guarda de ganado', G, C, N, N],
+  kuvasz: ['Kuvasz', 'Hungría', 'guarda de ganado', G, C, N, N],
+  lakeland: ['Lakeland Terrier', 'Reino Unido', 'caza en madriguera', S, C, N, N],
+  leonberger: ['Leonberger', 'Alemania', 'guarda y tiro', G, C, N, N],
+  lhasa: ['Lhasa Apso', 'Tíbet', 'guarda de monasterios', S, C, K, N],
+  lobero: ['Lobero irlandés', 'Irlanda', 'caza mayor', G, C, N, N],
+  malamute: ['Malamute de Alaska', 'Alaska', 'tiro de trineos', G, E, K, N],
+  norfolk: ['Norfolk Terrier', 'Reino Unido', 'control de roedores', S, C, N, N],
+  norwich: ['Norwich Terrier', 'Reino Unido', 'control de roedores', S, E, N, N],
+  otterhound: ['Otterhound', 'Reino Unido', 'caza de nutrias', G, C, N, N],
+  papillon: ['Papillón', 'Francia y Bélgica', 'compañía', S, E, K, N],
+  pirineos: ['Perro de montaña de los Pirineos', 'Francia', 'guarda de ganado', G, C, N, N],
+  podenco: ['Podenco ibicenco', 'España', 'caza del conejo', M, E, N, N],
+  redbone: ['Coonhound redbone', 'Estados Unidos', 'rastreo', G, C, N, N],
+  ridgeback: ['Crestado de Rodesia', 'África austral', 'caza mayor', G, C, N, N],
+  saluki: ['Saluki', 'Oriente Medio', 'caza a la carrera', M, C, N, N],
+  schipperke: ['Schipperke', 'Bélgica', 'guarda y control de roedores', S, E, N, N],
+  schnauzergigante: ['Schnauzer gigante', 'Alemania', 'ganado y guarda', G, C, N, N],
+  schnauzermediano: ['Schnauzer mediano', 'Alemania', 'guarda y control de roedores', M, C, N, N],
+  scottish: ['Terrier escocés', 'Reino Unido', 'caza en madriguera', S, E, N, N],
+  sealyham: ['Sealyham Terrier', 'Reino Unido', 'caza en madriguera', S, C, N, N],
+  sheltie: ['Pastor de Shetland', 'Reino Unido', 'pastoreo', S, E, N, N],
+  silky: ['Silky Terrier', 'Australia', 'compañía', S, E, N, N],
+  springer: ['Springer Spaniel inglés', 'Reino Unido', 'caza en matorral', M, C, N, N],
+  springergales: ['Springer Spaniel galés', 'Reino Unido', 'caza en matorral', M, C, N, N],
+  suizo: ['Gran boyero suizo', 'Suiza', 'tiro y ganado', G, C, N, N],
+  spanielagua: ['Spaniel de agua irlandés', 'Irlanda', 'cobro en agua', G, C, N, N],
+  sussex: ['Sussex Spaniel', 'Reino Unido', 'caza en matorral', M, C, N, N],
+  terranova: ['Terranova', 'Canadá', 'cobro en agua y rescate', G, C, N, N],
+  tibetano: ['Mastín tibetano', 'Tíbet', 'guarda', G, C, K, N],
+  tibetanterrier: ['Terrier tibetano', 'Tíbet', 'compañía', M, C, K, N],
+  toyterrier: ['Terrier inglés miniatura', 'Reino Unido', 'control de roedores', S, E, N, N],
+  vizsla: ['Vizsla', 'Hungría', 'muestra de aves', M, C, N, N],
+  walker: ['Coonhound Walker', 'Estados Unidos', 'rastreo', G, C, N, N],
+  weimaraner: ['Weimaraner', 'Alemania', 'muestra y caza mayor', G, C, N, N],
+  wheaten: ['Terrier irlandés de pelo suave', 'Irlanda', 'granja', M, C, N, N],
+  whippet: ['Whippet', 'Reino Unido', 'caza a la carrera', M, C, N, N],
+  xolo: ['Xoloitzcuintle', 'México', 'compañía', M, E, N, N],
 };
-export const BREEDS = Object.fromEntries(Object.entries(R).map(([id, [name, origin, job, size, ears, tail, skull]]) => [id, { name, origin, job, size, ears, tail, skull }]));
+const { mestizo, ...rest } = R; // orden alfabético por nombre, con «mestizo» primero
+export const BREEDS = Object.fromEntries([['mestizo', mestizo], ...Object.entries(rest).sort((a, b) => a[1][0].localeCompare(b[1][0], 'es'))].map(([id, [name, origin, job, size, ears, tail, skull]]) => [id, { name, origin, job, size, ears, tail, skull }]));
+
+// Las 118 clases de perro del modelo de visión, en su orden (ImageNet 151 a 268).
+export const CLASSES = ('chihuahua chin maltes pekines shih cavalier papillon toyterrier ridgeback afgano basset beagle bloodhound bluetick coonhound walker foxhound redbone borzoi lobero '
+  + 'galgoitaliano whippet podenco elkhound otterhound saluki deerhound weimaraner pitbull pitbull bedlington borderterrier kerry irlandes norfolk norwich yorkshire foxterrier lakeland sealyham '
+  + 'airedale cairn australterrier dandie boston schnauzer schnauzergigante schnauzermediano scottish tibetanterrier silky wheaten westie lhasa flatcoat curly golden labrador chesapeake braco '
+  + 'vizsla setter setter setter breton clumber springer springergales cocker sussex spanielagua kuvasz schipperke belga belga briard kelpie komondor bobtail sheltie '
+  + 'collie border bouvier rottweiler aleman doberman pinscher suizo bernes appenzeller entlebucher boxer bullmastiff tibetano frances dane sanbernardo husky malamute husky '
+  + 'dalmata affenpinscher basenji pug leonberger terranova pirineos samoyedo pomerania chow keeshond grifon corgi cardigan caniche caniche canichegrande xolo').split(' ');
 
 // Los perros grandes emiten sonidos más graves. Correlación medida en gemidos (Sibiryakova et al. 2021);
 // el factor es una aproximación propia, sin calibrar: normaliza el tono al de un perro mediano.
 export const PITCH = { pequeno: 0.8, mediano: 1, grande: 1.25 };
+
+/** Probabilidades de las 118 clases → razas más parecidas y cuerpo que sugieren. Umbrales medidos (README). */
+export const SURE = 0.7, SURE_BODY = 0.8;
+export function guess(probs) {
+  const by = {}, body = {};
+  CLASSES.forEach((id, i) => { by[id] = (by[id] || 0) + probs[i]; });
+  const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, p]) => ({ id, p }));
+  // El cuerpo se deduce de todas las razas parecidas a la vez: por eso también sirve con mestizos.
+  for (const k in MORPH) { const v = {}; for (const id in by) v[BREEDS[id][k]] = (v[BREEDS[id][k]] || 0) + by[id]; const [a, p] = Object.entries(v).sort((x, y) => y[1] - x[1])[0]; body[k] = p >= SURE_BODY ? a : null; }
+  return { top, body, sure: top[0].p >= SURE };
+}
+/** Con varios perros: ¿la cámara ve a otro distinto del elegido? Solo si sus razas se distinguen con claridad (umbrales en README). */
+export function another(probs, dogs, current) {
+  const p = (d) => (CLASSES.includes(d.breed) ? CLASSES.reduce((a, c, i) => a + (c === d.breed ? probs[i] : 0), 0) : null), me = p(current);
+  if (me === null || me > 0.05) return null;
+  const l = dogs.filter((d) => d.id !== current.id && p(d) > 0.35); return l.length === 1 ? l[0] : null;
+}
 
 /** Límites de lectura para mostrar a la persona. */
 export function limits(d) {

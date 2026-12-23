@@ -62,10 +62,111 @@ var R = {
   shih: ["Shih Tzu", "Tíbet y China", "compañía", S, C, K, X],
   setter: ["Setter o pointer", "Reino Unido", "muestra de aves", G, C, N, N],
   westie: ["West Highland Terrier", "Reino Unido", "control de roedores", S, E, N, N],
-  yorkshire: ["Yorkshire Terrier", "Reino Unido", "control de roedores", S, E, N, N]
+  yorkshire: ["Yorkshire Terrier", "Reino Unido", "control de roedores", S, E, N, N],
+  afgano: ["Lebrel afgano", "Afganistán", "caza a la carrera", G, C, N, N],
+  affenpinscher: ["Affenpinscher", "Alemania", "control de roedores", S, E, N, X],
+  airedale: ["Airedale Terrier", "Reino Unido", "caza y trabajo", M, C, N, N],
+  appenzeller: ["Boyero de Appenzell", "Suiza", "pastoreo y tiro", M, C, K, N],
+  australterrier: ["Terrier australiano", "Australia", "control de roedores", S, E, N, N],
+  basenji: ["Basenji", "África central", "caza", M, E, K, N],
+  bedlington: ["Bedlington Terrier", "Reino Unido", "control de roedores", S, C, N, N],
+  bernes: ["Boyero de Berna", "Suiza", "tiro y ganado", G, C, N, N],
+  bloodhound: ["Bloodhound", "Bélgica y Reino Unido", "rastreo", G, C, N, N],
+  bluetick: ["Coonhound bluetick", "Estados Unidos", "rastreo", G, C, N, N],
+  bobtail: ["Bobtail (antiguo pastor inglés)", "Reino Unido", "pastoreo", G, C, T, N],
+  borderterrier: ["Border Terrier", "Reino Unido", "caza en madriguera", S, C, N, N],
+  borzoi: ["Borzoi (galgo ruso)", "Rusia", "caza a la carrera", G, C, N, N],
+  bouvier: ["Boyero de Flandes", "Bélgica y Francia", "pastoreo de vacas", G, C, N, N],
+  braco: ["Braco alemán de pelo corto", "Alemania", "muestra de aves", G, C, N, N],
+  breton: ["Bretón", "Francia", "muestra de aves", M, C, T, N],
+  briard: ["Pastor de Brie", "Francia", "pastoreo", G, C, N, N],
+  bullmastiff: ["Bullmastiff", "Reino Unido", "guarda", G, C, N, X],
+  cairn: ["Cairn Terrier", "Reino Unido", "control de roedores", S, E, N, N],
+  canichegrande: ["Caniche grande", "Francia", "cobro en agua", G, C, N, N],
+  cardigan: ["Corgi galés de Cardigan", "Reino Unido", "pastoreo de vacas", M, E, N, N],
+  cavalier: ["Cavalier King Charles", "Reino Unido", "compañía", S, C, N, N],
+  chesapeake: ["Retriever de Chesapeake", "Estados Unidos", "cobro en agua", G, C, N, N],
+  chin: ["Chin japonés", "Japón", "compañía", S, C, K, X],
+  clumber: ["Clumber Spaniel", "Reino Unido", "caza en matorral", G, C, N, N],
+  coonhound: ["Coonhound negro y fuego", "Estados Unidos", "rastreo", G, C, N, N],
+  curly: ["Retriever de pelo rizado", "Reino Unido", "cobro en agua", G, C, N, N],
+  dandie: ["Dandie Dinmont Terrier", "Reino Unido", "caza en madriguera", S, C, N, N],
+  deerhound: ["Lebrel escocés", "Reino Unido", "caza a la carrera", G, C, N, N],
+  elkhound: ["Elkhound noruego", "Noruega", "caza del alce", M, E, K, N],
+  entlebucher: ["Boyero de Entlebuch", "Suiza", "pastoreo de vacas", M, C, N, N],
+  flatcoat: ["Retriever de pelo liso", "Reino Unido", "cobro", G, C, N, N],
+  foxhound: ["Foxhound inglés", "Reino Unido", "caza en jauría", G, C, N, N],
+  galgoitaliano: ["Galgo italiano", "Mediterráneo", "compañía", S, C, N, N],
+  grifon: ["Grifón de Bruselas", "Bélgica", "control de roedores", S, C, N, X],
+  irlandes: ["Terrier irlandés", "Irlanda", "control de roedores", M, C, N, N],
+  keeshond: ["Keeshond", "Países Bajos", "guarda de barcazas", M, E, K, N],
+  kelpie: ["Kelpie australiano", "Australia", "pastoreo", M, E, N, N],
+  kerry: ["Kerry Blue Terrier", "Irlanda", "granja y control de roedores", M, C, N, N],
+  komondor: ["Komondor", "Hungría", "guarda de ganado", G, C, N, N],
+  kuvasz: ["Kuvasz", "Hungría", "guarda de ganado", G, C, N, N],
+  lakeland: ["Lakeland Terrier", "Reino Unido", "caza en madriguera", S, C, N, N],
+  leonberger: ["Leonberger", "Alemania", "guarda y tiro", G, C, N, N],
+  lhasa: ["Lhasa Apso", "Tíbet", "guarda de monasterios", S, C, K, N],
+  lobero: ["Lobero irlandés", "Irlanda", "caza mayor", G, C, N, N],
+  malamute: ["Malamute de Alaska", "Alaska", "tiro de trineos", G, E, K, N],
+  norfolk: ["Norfolk Terrier", "Reino Unido", "control de roedores", S, C, N, N],
+  norwich: ["Norwich Terrier", "Reino Unido", "control de roedores", S, E, N, N],
+  otterhound: ["Otterhound", "Reino Unido", "caza de nutrias", G, C, N, N],
+  papillon: ["Papillón", "Francia y Bélgica", "compañía", S, E, K, N],
+  pirineos: ["Perro de montaña de los Pirineos", "Francia", "guarda de ganado", G, C, N, N],
+  podenco: ["Podenco ibicenco", "España", "caza del conejo", M, E, N, N],
+  redbone: ["Coonhound redbone", "Estados Unidos", "rastreo", G, C, N, N],
+  ridgeback: ["Crestado de Rodesia", "África austral", "caza mayor", G, C, N, N],
+  saluki: ["Saluki", "Oriente Medio", "caza a la carrera", M, C, N, N],
+  schipperke: ["Schipperke", "Bélgica", "guarda y control de roedores", S, E, N, N],
+  schnauzergigante: ["Schnauzer gigante", "Alemania", "ganado y guarda", G, C, N, N],
+  schnauzermediano: ["Schnauzer mediano", "Alemania", "guarda y control de roedores", M, C, N, N],
+  scottish: ["Terrier escocés", "Reino Unido", "caza en madriguera", S, E, N, N],
+  sealyham: ["Sealyham Terrier", "Reino Unido", "caza en madriguera", S, C, N, N],
+  sheltie: ["Pastor de Shetland", "Reino Unido", "pastoreo", S, E, N, N],
+  silky: ["Silky Terrier", "Australia", "compañía", S, E, N, N],
+  springer: ["Springer Spaniel inglés", "Reino Unido", "caza en matorral", M, C, N, N],
+  springergales: ["Springer Spaniel galés", "Reino Unido", "caza en matorral", M, C, N, N],
+  suizo: ["Gran boyero suizo", "Suiza", "tiro y ganado", G, C, N, N],
+  spanielagua: ["Spaniel de agua irlandés", "Irlanda", "cobro en agua", G, C, N, N],
+  sussex: ["Sussex Spaniel", "Reino Unido", "caza en matorral", M, C, N, N],
+  terranova: ["Terranova", "Canadá", "cobro en agua y rescate", G, C, N, N],
+  tibetano: ["Mastín tibetano", "Tíbet", "guarda", G, C, K, N],
+  tibetanterrier: ["Terrier tibetano", "Tíbet", "compañía", M, C, K, N],
+  toyterrier: ["Terrier inglés miniatura", "Reino Unido", "control de roedores", S, E, N, N],
+  vizsla: ["Vizsla", "Hungría", "muestra de aves", M, C, N, N],
+  walker: ["Coonhound Walker", "Estados Unidos", "rastreo", G, C, N, N],
+  weimaraner: ["Weimaraner", "Alemania", "muestra y caza mayor", G, C, N, N],
+  wheaten: ["Terrier irlandés de pelo suave", "Irlanda", "granja", M, C, N, N],
+  whippet: ["Whippet", "Reino Unido", "caza a la carrera", M, C, N, N],
+  xolo: ["Xoloitzcuintle", "México", "compañía", M, E, N, N]
 };
-var BREEDS = Object.fromEntries(Object.entries(R).map(([id2, [name, origin, job, size, ears, tail, skull]]) => [id2, { name, origin, job, size, ears, tail, skull }]));
+var { mestizo, ...rest } = R;
+var BREEDS = Object.fromEntries([["mestizo", mestizo], ...Object.entries(rest).sort((a, b) => a[1][0].localeCompare(b[1][0], "es"))].map(([id2, [name, origin, job, size, ears, tail, skull]]) => [id2, { name, origin, job, size, ears, tail, skull }]));
+var CLASSES = "chihuahua chin maltes pekines shih cavalier papillon toyterrier ridgeback afgano basset beagle bloodhound bluetick coonhound walker foxhound redbone borzoi lobero galgoitaliano whippet podenco elkhound otterhound saluki deerhound weimaraner pitbull pitbull bedlington borderterrier kerry irlandes norfolk norwich yorkshire foxterrier lakeland sealyham airedale cairn australterrier dandie boston schnauzer schnauzergigante schnauzermediano scottish tibetanterrier silky wheaten westie lhasa flatcoat curly golden labrador chesapeake braco vizsla setter setter setter breton clumber springer springergales cocker sussex spanielagua kuvasz schipperke belga belga briard kelpie komondor bobtail sheltie collie border bouvier rottweiler aleman doberman pinscher suizo bernes appenzeller entlebucher boxer bullmastiff tibetano frances dane sanbernardo husky malamute husky dalmata affenpinscher basenji pug leonberger terranova pirineos samoyedo pomerania chow keeshond grifon corgi cardigan caniche caniche canichegrande xolo".split(" ");
 var PITCH = { pequeno: 0.8, mediano: 1, grande: 1.25 };
+var SURE = 0.7;
+var SURE_BODY = 0.8;
+function guess(probs) {
+  const by = {}, body = {};
+  CLASSES.forEach((id2, i) => {
+    by[id2] = (by[id2] || 0) + probs[i];
+  });
+  const top = Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id2, p]) => ({ id: id2, p }));
+  for (const k in MORPH) {
+    const v = {};
+    for (const id2 in by) v[BREEDS[id2][k]] = (v[BREEDS[id2][k]] || 0) + by[id2];
+    const [a, p] = Object.entries(v).sort((x, y) => y[1] - x[1])[0];
+    body[k] = p >= SURE_BODY ? a : null;
+  }
+  return { top, body, sure: top[0].p >= SURE };
+}
+function another(probs, dogs, current) {
+  const p = (d) => CLASSES.includes(d.breed) ? CLASSES.reduce((a, c, i) => a + (c === d.breed ? probs[i] : 0), 0) : null, me = p(current);
+  if (me === null || me > 0.05) return null;
+  const l = dogs.filter((d) => d.id !== current.id && p(d) > 0.35);
+  return l.length === 1 ? l[0] : null;
+}
 function limits(d) {
   const o = [];
   if (d.tail === "corta") o.push("Con la cola corta no se puede leer su altura: la app no la tiene en cuenta.");
@@ -206,11 +307,11 @@ function learned(samples, emb, type) {
   if (same.length >= 3) for (const s of same) w[s.state] = (w[s.state] || 0) + 0.8 / same.length;
   const max = Math.max(0, ...Object.values(w));
   if (!max) return null;
-  const cap = Math.min(1.8, 0.6 + near * 0.3);
-  for (const k in w) w[k] = w[k] / max * Math.min(cap, max);
+  const cap2 = Math.min(1.8, 0.6 + near * 0.3);
+  for (const k in w) w[k] = w[k] / max * Math.min(cap2, max);
   return { ch: "aprendido", why: near ? `se parece a ${near} ${near > 1 ? "sonidos" : "sonido"} que confirmaste` : "lo que sueles confirmar", w };
 }
-function interpret({ type, feats, context, gestures = {}, samples, emb, dog = NEUTRAL, cap = null }) {
+function interpret({ type, feats, context, gestures = {}, samples, emb, dog = NEUTRAL, cap: cap2 = null }) {
   const ev = [];
   if (type) ev.push(...soundEvidence(type, feats, dog).map((e) => type === "jadeo" && dog.skull === "chato" ? { ...e, w: scale(e.w, 0.5) } : e));
   if (context && CONTEXTS[context]) ev.push({ ch: "contexto", why: CONTEXTS[context].label.toLowerCase(), w: CONTEXTS[context].w });
@@ -231,7 +332,7 @@ function interpret({ type, feats, context, gestures = {}, samples, emb, dog = NE
   let level = "baja";
   if (agree.size >= 2 && gap > 0.1) level = "media";
   if (agree.size >= 3 && gap > 0.25) level = "alta";
-  if (cap && level !== "baja") level = cap;
+  if (cap2 && level !== "baja") level = cap2;
   const why = ev.filter((e) => (e.w[top.state] || 0) > 0).sort((x, y) => y.w[top.state] - x.w[top.state]).slice(0, 4).map((e) => e.why);
   const alt = ranked.find((r) => r.state !== top.state);
   return { state: top.state, p: top.p, alt: alt.p > 0.15 ? alt.state : null, level, why, ranked };
@@ -338,6 +439,14 @@ function measure(kp, aspect = 1) {
   if (L < 0.08) return null;
   const t = at(TIP, SEE_TIP);
   return { L, x: (b.x + e.x) / 2, side: Math.abs(b.x - e.x) / L, tail: t ? (b.y - t.y) / L : null, tipx: t ? (t.x - b.x) / L : null };
+}
+function around(kp, w, h) {
+  const k = kp.filter((p) => p[2] > 0.35);
+  if (k.length < 5) return null;
+  const x = k.map((p) => p[0] * w), y = k.map((p) => p[1] * h), x0 = Math.min(...x), x1 = Math.max(...x), y0 = Math.min(...y), y1 = Math.max(...y);
+  const l = Math.min(Math.max(x1 - x0, y1 - y0) * 1.5, Math.max(w, h)) / 2, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  const a = Math.max(0, cx - l), b = Math.max(0, cy - l);
+  return [a, b, Math.min(w, cx + l) - a, Math.min(h, cy + l) - b];
 }
 var med = (a) => {
   const s = [...a].sort((x, y) => x - y);
@@ -699,16 +808,31 @@ var Eye = class {
       throw e;
     });
   }
-  async look(src) {
+  /** Un cuadro cada vez: la cámara y una foto pueden pedirlo a la vez. */
+  look(src, box) {
+    const r = (this.q || Promise.resolve()).then(() => this.see(src, box));
+    this.q = r.catch(() => {
+    });
+    return r;
+  }
+  /** Raza: segunda mirada, recortada alrededor del perro. Null si no se ve un perro. */
+  async breed(src, w, h, first = null) {
+    const r = first || await this.look(src);
+    if (r.dog <= 0.3) return null;
+    const b = around(r.kp, w, h), c = b && await this.look(src, b);
+    return Array.from(c && c.dog > 0.3 ? c.breed : r.breed);
+  }
+  async see(src, box) {
     const c = this.c ||= Object.assign(document.createElement("canvas"), { width: S2, height: S2 });
     const g = this.g ||= c.getContext("2d", { willReadFrequently: true });
-    g.drawImage(src, 0, 0, S2, S2);
+    if (box) g.drawImage(src, ...box, 0, 0, S2, S2);
+    else g.drawImage(src, 0, 0, S2, S2);
     const d = g.getImageData(0, 0, S2, S2).data, x = this.x ||= new Float32Array(3 * S2 * S2), P = S2 * S2;
     const mu = [0.485, 0.456, 0.406], sd = [0.229, 0.224, 0.225];
     for (let i = 0; i < P; i++) for (let k = 0; k < 3; k++) x[k * P + i] = (d[i * 4 + k] / 255 - mu[k]) / sd[k];
     const r = await (await this.load()).run({ pixel_values: new ort.Tensor("float32", x, [1, 3, S2, S2]) });
     const p = [...r.posture.data], b = p.indexOf(Math.max(...p)), dog = r.dog.data[0];
-    return { dog, posture: dog > 0.3 && p[b] > 0.7 ? CLS[b] : null, p: p[b], kp: points(r.heat.data) };
+    return { dog, posture: dog > 0.3 && p[b] > 0.7 ? CLS[b] : null, p: p[b], kp: points(r.heat.data), breed: r.breed.data };
   }
 };
 
@@ -972,6 +1096,56 @@ var close = () => {
   ctx = null;
 };
 
+// src/relato.js
+var who = (d) => d.name || (d.sex === "hembra" ? "tu perra" : "tu perro");
+var cap = (t) => t[0].toUpperCase() + t.slice(1);
+var DO = { ladrido: "ladra", grunido: "gruñe", gemido: "gime", aullido: "aúlla", jadeo: "jadea" };
+var HOW = { "ladridos muy seguidos": "muy seguido", "ladridos espaciados": "a intervalos", "gruñidos cortos": "a golpes cortos", "gruñido largo": "de forma sostenida", "tono grave": "con tono grave", "tono agudo": "con tono agudo" };
+var SEE2 = {
+  cuerpo: { reverencia: "baja el pecho y sube el trasero", erizado: "tiene el lomo erizado", encogido: "se encoge o tiembla", pata: "levanta una pata", cojea: "cojea o protege una zona" },
+  boca: { dientes: "enseña los dientes", fija: "mira fijamente sin moverse", blanco: "muestra el blanco del ojo", lame: "se relame o aparta la mirada", abierta: "tiene la boca abierta y relajada" },
+  movimiento: { cola: "mueve la cola", inquieto: "va y viene sin parar" },
+  cola: { alta: "lleva la cola alta", suelta: "mueve la cola suelta y amplia", baja: "lleva la cola baja" },
+  orejas: { adelante: "tiene las orejas hacia delante", atras: "tiene las orejas pegadas hacia atrás", normales: "tiene las orejas relajadas" },
+  postura: { standing: "está de pie", sitting: "está sentad@", lying: "está tumbad@" }
+};
+var REST = { standing: "Parece atent@.", sitting: "Parece a la espera.", lying: "Parece que descansa." };
+var HEDGE = { baja: "Puede que diga", media: "Creo que dice", alta: "Dice" };
+function scene(dog, { type = null, feats = null, gestures = {} } = {}) {
+  const p = [];
+  if (type) p.push([DO[type], ...(feats ? soundEvidence(type, feats, dog).map((e) => HOW[e.why]).filter(Boolean) : []).sort((a, b) => a.startsWith("con") - b.startsWith("con")).slice(0, 2)].join(" "));
+  for (const k in SEE2) {
+    const t = SEE2[k][gestures[k]];
+    if (t && !(k === "movimiento" && gestures.cola === "suelta" && gestures[k] === "cola")) p.push(t.replace("@", dog.sex === "hembra" ? "a" : "o"));
+  }
+  const l = p.slice(0, 3);
+  if (!l.length) return "";
+  return `${cap(who(dog))} ${l.length > 1 ? `${l.slice(0, -1).join(", ")} y ${l.at(-1)}` : l[0]}.`;
+}
+function tellReading(dog, r, o) {
+  const s = STATES[r.state];
+  return [scene(dog, o), `${HEDGE[r.level]}: ${r.say}`, s.care ? s.tip : ""].filter(Boolean).join(" ");
+}
+var tellPose = (dog, p) => `${scene(dog, { gestures: { postura: p } })} ${REST[p].replace("@", dog.sex === "hembra" ? "a" : "o")}`;
+var News = class {
+  constructor() {
+    this.since = {};
+    this.told = {};
+  }
+  /** Señales estables y aún no contadas. */
+  fresh(seen, t) {
+    for (const k in this.since) if (seen[k] !== this.since[k].v) delete this.since[k];
+    for (const k in seen) this.since[k] ||= { v: seen[k], t };
+    return Object.keys(seen).filter((k) => {
+      const s = this.since[k], o = this.told[k];
+      return t - s.t >= (k === "postura" ? 1200 : 0) && (!o || o.v !== s.v || s.t > o.t && t - o.t > 3e4);
+    });
+  }
+  mark(seen, t) {
+    for (const k in seen) this.told[k] = { v: seen[k], t };
+  }
+};
+
 // src/ciencia.js
 var REVIEWED = "2026-12-23";
 var GRADE = { alta: "Bien respaldado", media: "Respaldo parcial", baja: "Indicio" };
@@ -984,6 +1158,7 @@ var EVIDENCE = [
   ["La reverencia sirve para retomar el juego tras una pausa.", "Si la marcas, pesa mucho hacia «ganas de jugar». La cámara aún no la reconoce de forma fiable.", "media", "Byosiere et al. 2016", "10.1016/j.beproc.2016.02.007"],
   ["Con la cola corta, los demás perros dejan de distinguir si se mueve o no.", "Si tu perro tiene la cola corta, no la usa para interpretar.", "media", "Leaver y Reimchen 2008", "10.1163/156853908783402894"],
   ["La raza explica cerca del 9 % de la conducta de cada perro.", "La raza ajusta cómo se leen las señales, nunca el carácter. Se aprende de cada perro.", "alta", "Morrill et al. 2022", "10.1126/science.abk0639"],
+  ["A simple vista, la raza de un perro mestizo a menudo no coincide con su ADN.", "Al mirar un perro dice «referencia más cercana» si no está segura, y nunca lo presenta como prueba.", "media", "Voith et al. 2009", "10.1080/10888700902956151"],
   ["Los perros siguen el habla más despacio que nosotros.", "Dice las palabras más lento de lo normal.", "media", "Déaux et al. 2024", "10.1371/journal.pbio.3002789"],
   ["Su cerebro se apoya más en las consonantes que en las vocales para separar palabras, como el nuestro.", "Te pide palabras cortas y siempre iguales, que no suenen parecido entre sí.", "media", "Morvai et al. 2026", "10.1126/science.adw7709"],
   ["Los cachorros reaccionan mucho a la voz aguda; los adultos prefieren tono y palabras conocidas juntos.", "Sube más el tono con cachorros y usa sus palabras.", "alta", "Ben-Aderet et al. 2017; Benjamin y Slocombe 2018", "10.1007/s10071-018-1172-4"],
@@ -992,8 +1167,16 @@ var EVIDENCE = [
 ];
 
 // src/model.js
+var MAX_DOGS = 12;
 var MAX_SAMPLES = 120;
-var empty = () => ({ schema: 1, dog: { name: "", age: "adulto", breed: "", ...NEUTRAL, cues: {}, updatedAt: 0 }, samples: [], clearedAt: 0 });
+var MAX_TOTAL = 360;
+var FIRST = "perro-1";
+var blank = (id2) => ({ id: id2, name: "", sex: "", age: "adulto", breed: "", near: "", ...NEUTRAL, cues: {}, updatedAt: 0, clearedAt: 0, gone: false });
+var empty = () => ({ schema: 2, dogs: [blank(FIRST)], samples: [] });
+var live = (m) => {
+  const l = m.dogs.filter((d) => !d.gone);
+  return l.length ? l : [blank(FIRST)];
+};
 var pack = (v) => {
   const m = Math.max(1e-6, ...v), b = new Uint8Array(v.length);
   v.forEach((x, i) => {
@@ -1003,52 +1186,79 @@ var pack = (v) => {
 };
 var unpack = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 var text = (v, n) => String(v ?? "").trim().slice(0, n);
-function cleanDog(d = {}, base = empty().dog) {
+function cleanDog(d = {}, base = blank(FIRST)) {
   const cues = {};
   const src = d.cues && typeof d.cues === "object" ? d.cues : base.cues;
   for (const i of INTENTS) {
     const c = text(src[i.id], 30);
     if (c) cues[i.id] = c;
   }
-  const breed = d.breed === void 0 ? base.breed : Object.hasOwn(BREEDS, d.breed) ? d.breed : "";
+  const known = (v, old) => v === void 0 ? old : Object.hasOwn(BREEDS, v) ? v : "", breed = known(d.breed, base.breed);
   const from = breed && breed !== base.breed ? BREEDS[breed] : base, body = {};
   for (const k in MORPH) body[k] = typeof d[k] === "string" && Object.hasOwn(MORPH[k], d[k]) ? d[k] : from[k];
-  return { ...body, breed, name: d.name === void 0 ? base.name : text(d.name, 24), age: ["adulto", "cachorro"].includes(d.age) ? d.age : base.age, cues, updatedAt: Number(d.updatedAt) || 0 };
+  return {
+    id: base.id,
+    ...body,
+    breed,
+    near: breed === "mestizo" ? known(d.near, base.near) : "",
+    name: d.name === void 0 ? base.name : text(d.name, 24),
+    sex: ["", "macho", "hembra"].includes(d.sex) ? d.sex : base.sex,
+    age: ["adulto", "cachorro"].includes(d.age) ? d.age : base.age,
+    cues,
+    updatedAt: Number(d.updatedAt) || 0,
+    clearedAt: base.clearedAt,
+    gone: base.gone
+  };
 }
 function clean(raw) {
   const m = empty();
   if (!raw || typeof raw !== "object") return m;
-  m.dog = cleanDog(raw.dog || {});
-  m.clearedAt = Number(raw.clearedAt) || 0;
+  const src = Array.isArray(raw.dogs) ? raw.dogs : raw.dog && typeof raw.dog === "object" ? [{ ...raw.dog, id: FIRST, clearedAt: raw.clearedAt }] : [], by = /* @__PURE__ */ new Map();
+  for (const d of src) if (d && typeof d.id === "string" && /^[\w-]{1,39}$/.test(d.id) && !by.has(d.id)) by.set(d.id, cleanDog(d, { ...blank(d.id), clearedAt: Number(d.clearedAt) || 0, gone: d.gone === true }));
+  if (by.size) m.dogs = [...by.values()];
   if (Array.isArray(raw.samples)) {
-    m.samples = raw.samples.filter((s) => s && typeof s.id === "string" && s.id.length < 40 && Object.hasOwn(STATES, s.state) && (s.type === null || Object.hasOwn(SOUNDS, s.type)) && Number(s.t) > m.clearedAt).map((s) => ({ id: s.id, state: s.state, type: s.type, t: Number(s.t), emb: typeof s.emb === "string" && s.emb.length < 2e3 ? s.emb : null, ...Object.hasOwn(STATES, s.pred) ? { pred: s.pred } : {} }));
+    m.samples = raw.samples.filter((s) => s && typeof s.id === "string" && s.id.length < 40 && Object.hasOwn(STATES, s.state) && (s.type === null || Object.hasOwn(SOUNDS, s.type)) && Number(s.t) > 0).map((s) => ({ id: s.id, dog: typeof s.dog === "string" ? s.dog : FIRST, state: s.state, type: s.type, t: Number(s.t), emb: typeof s.emb === "string" && s.emb.length < 2e3 ? s.emb : null, ...Object.hasOwn(STATES, s.pred) ? { pred: s.pred } : {} }));
   }
-  return m;
+  return tidy(m);
+}
+function tidy(m) {
+  const by = new Map(m.dogs.map((d) => [d.id, d])), n = {};
+  const s = m.samples.filter((x) => {
+    const d = by.get(x.dog);
+    return d && !d.gone && x.t > d.clearedAt;
+  }).sort((x, y) => y.t - x.t || (x.id < y.id ? 1 : -1)).filter((x) => (n[x.dog] = (n[x.dog] || 0) + 1) <= MAX_SAMPLES).slice(0, MAX_TOTAL).reverse();
+  const gone = m.dogs.filter((d) => d.gone).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 50);
+  return { schema: 2, dogs: [...m.dogs.filter((d) => !d.gone), ...gone].sort((a, b) => a.id < b.id ? -1 : 1), samples: s };
 }
 function merge(a, b) {
-  const clearedAt = Math.max(a.clearedAt, b.clearedAt), by = /* @__PURE__ */ new Map();
-  for (const s of [...a.samples, ...b.samples]) if (s.t > clearedAt) by.set(s.id, s);
-  return { schema: 1, dog: b.dog.updatedAt > a.dog.updatedAt ? b.dog : a.dog, clearedAt, samples: [...by.values()].sort((x, y) => x.t - y.t || (x.id < y.id ? -1 : 1)).slice(-MAX_SAMPLES) };
+  const dogs = new Map(a.dogs.map((d) => [d.id, d])), by = /* @__PURE__ */ new Map();
+  for (const d of b.dogs) {
+    const o = dogs.get(d.id);
+    dogs.set(d.id, o ? { ...d.updatedAt > o.updatedAt ? d : o, clearedAt: Math.max(d.clearedAt, o.clearedAt) } : d);
+  }
+  for (const s of [...a.samples, ...b.samples]) by.set(s.id, s);
+  return tidy({ dogs: [...dogs.values()], samples: [...by.values()] });
 }
 function accuracy(samples) {
   const l = samples.filter((s) => s.pred).slice(-30), hits = l.filter((s) => s.pred === s.state).length;
   return { n: l.length, hits, rate: l.length ? hits / l.length : 0, cap: l.length >= 8 && hits / l.length < 0.5 ? "baja" : null };
 }
-var sign = (m) => JSON.stringify([m.dog, m.clearedAt, m.samples.map((s) => s.id)]);
+var sign = (m) => JSON.stringify([m.dogs, m.samples.map((s) => s.id)]);
 
 // src/index.js
-var APP_VERSION = "1.0.1";
+var APP_VERSION = "1.1.0";
 var LEVEL = { baja: [1, "Confianza baja"], media: [2, "Confianza media"], alta: [3, "Confianza alta"] };
-var LOOK_GAP = 15e3;
+var LOOK_GAP = 6e3;
+var LOOKS = 5;
 var newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 function mount(shell) {
   const React = globalThis.React;
   const h = React.createElement;
   useAssets((p) => shell.assetUrl(p));
   let model = empty();
-  let ui = { tab: "hablar", on: false, busy: false, status: "Toca «Escuchar» y deja el equipo cerca del perro.", heard: false, read: null, asking: "no", cue: null, log: [], ctx: "", gest: {}, seen: {}, cam: false, camText: "", rec: "", guess: null, err: "", loaded: false };
+  let ui = { tab: "hablar", on: false, busy: false, status: "Toca «Escuchar» y deja el equipo cerca del perro.", heard: false, read: null, asking: "no", cue: null, log: [], ctx: "", gest: {}, seen: {}, cam: false, camText: "", rec: "", guess: null, err: "", loaded: false, dog: "", scan: null, maybe: null };
   let cfg = { voice: true, sounds: true };
-  let ctxAt = 0, gestAt = 0, readAt = 0, alive = true, cam = null, video = null, lastRec = null, warned = false;
+  let ctxAt = 0, gestAt = 0, readAt = 0, alive = true, cam = null, video = null, lastRec = null, warned = false, talking = 0, draft = null;
   const voice = new Voice((p) => shell.assetUrl(p));
   const subs = /* @__PURE__ */ new Set();
   const emit = () => subs.forEach((f) => f((n) => n + 1));
@@ -1057,17 +1267,23 @@ function mount(shell) {
     ui = { ...ui, ...p };
     emit();
   };
-  const dogName = () => model.dog.name || "tu perro";
-  const log = (who, text2) => set({ log: [...ui.log, { id: newId(), who, text: text2 }].slice(-12) });
+  const dog = () => {
+    const l = live(model);
+    return l.find((d) => d.id === ui.dog) || l[0];
+  };
+  const mine = () => model.samples.filter((s) => s.dog === dog().id);
+  const dogName = () => who(dog());
+  const label = (d) => d.name || "Sin nombre";
+  const log = (who2, text2) => set({ log: [...ui.log, { id: newId(), who: who2, text: text2 }].slice(-12) });
   let timer = null, chain = Promise.resolve();
   const canSave = !!(shell.app && shell.app.instanceId) && !!shell.saveData;
   const sync = (write) => chain = chain.then(async () => {
     if (!canSave) return;
     try {
-      const raw = await shell.loadData();
+      const { dog: _d, clearedAt: _c, ...raw } = await shell.loadData() || {}, old = _d && !raw.dogs ? { dog: _d, clearedAt: _c } : {};
       const before = sign(model);
-      model = merge(model, clean(raw));
-      if (write) await shell.saveData({ ...raw && typeof raw === "object" ? raw : {}, ...model });
+      model = merge(model, clean({ ...raw, ...old }));
+      if (write) await shell.saveData({ ...raw, ...model });
       warned = false;
       if (sign(model) !== before || !ui.loaded) {
         title();
@@ -1092,13 +1308,44 @@ function mount(shell) {
       sync(true);
     }, 700);
   };
-  const title = () => shell.window?.setTitle?.(model.dog.name ? `Sulaki: ${model.dog.name}` : "Sulaki Traductor Canino");
+  const title = () => shell.window?.setTitle?.(dog().name ? `Sulaki: ${dog().name}` : "Sulaki Traductor Canino");
+  const putDog = (d) => commit({ ...model, dogs: [...model.dogs.filter((x) => x.id !== d.id), { ...d, updatedAt: Date.now() }] });
+  const flush = () => {
+    const d = draft;
+    draft = null;
+    if (d) putDog(cleanDog(d, live(model).find((x) => x.id === d.id) || blank(d.id)));
+  };
+  function pick(id2) {
+    if (id2 === dog().id) return set({ maybe: null });
+    flush();
+    if (ui.scan?.on && ui.scan.own) stopCam();
+    news = new News();
+    looks = null;
+    set({ dog: id2, read: null, asking: "no", gest: {}, maybe: null, scan: null });
+    title();
+  }
+  function addDog(d = {}) {
+    if (live(model).length >= MAX_DOGS) return null;
+    flush();
+    const n = cleanDog(d, blank(`perro-${newId()}`));
+    putDog(n);
+    pick(n.id);
+    return n;
+  }
+  function removeDog(id2) {
+    draft = null;
+    putDog({ ...model.dogs.find((d) => d.id === id2), gone: true });
+    commit(merge(model, model));
+    pick(live(model)[0].id);
+    set({ dog: live(model)[0].id, read: null, gest: {}, maybe: null, scan: null });
+    title();
+  }
   sync(false);
   const poll = setInterval(() => {
     if (document.visibilityState !== "hidden" && !timer) sync(false);
   }, 3e4);
   let queue = Promise.resolve();
-  const aloud = (fn) => queue = queue.then(async () => {
+  const aloud = (fn) => (talking++, queue = queue.then(async () => {
     if (!alive) return;
     ear.mute(true);
     try {
@@ -1108,25 +1355,31 @@ function mount(shell) {
     } finally {
       ear.mute(false);
     }
-  });
+  }).finally(() => {
+    talking--;
+    readAt = Date.now();
+  }));
   const gestures = () => ({ ...ui.seen, ...ui.gest });
+  let news = new News(), looks = null;
+  const say = (text2) => cfg.voice && aloud(() => speak(text2));
   function show(ev) {
     if (Date.now() - gestAt > 9e4) ui.gest = {};
     if (Date.now() - ctxAt > 6e5) ui.ctx = "";
-    const samples = model.samples.map((s2) => ({ ...s2, emb: s2.emb ? unpack(s2.emb) : null }));
-    const r = interpret({ type: ev?.type, feats: ev?.feats, emb: ev?.emb, context: ui.ctx, gestures: gestures(), samples, dog: model.dog, cap: accuracy(model.samples).cap });
+    const d = dog(), samples = mine().map((s2) => ({ ...s2, emb: s2.emb ? unpack(s2.emb) : null }));
+    const r = interpret({ type: ev?.type, feats: ev?.feats, emb: ev?.emb, context: ui.ctx, gestures: gestures(), samples, dog: d, cap: accuracy(samples).cap });
     if (!r) return null;
-    const s = STATES[r.state], say = s.say[Math.floor(Math.random() * s.say.length)];
+    const s = STATES[r.state], line = s.say[Math.floor(Math.random() * s.say.length)], seen = { type: ev?.type, feats: ev?.feats, gestures: gestures() }, full = tellReading(d, { ...r, say: line }, seen);
     readAt = Date.now();
-    set({ read: { ...r, say, type: ev?.type || null, emb: ev?.emb || null }, asking: "si", tab: ui.tab === "gestos" ? "hablar" : ui.tab });
-    log("perro", say);
-    if (cfg.voice) aloud(() => speak(`${r.level === "baja" ? "Creo que dice: " : ""}${say}${s.care ? " " + s.tip : ""}`));
+    news.mark(ui.seen, readAt);
+    set({ read: { ...r, dog: d.id, say: line, scene: scene(d, seen), full, type: ev?.type || null, emb: ev?.emb || null }, asking: "si", tab: ui.tab === "gestos" ? "hablar" : ui.tab });
+    log("perro", full);
+    say(full);
     return ui.read;
   }
   function confirmAs(state) {
     const r = ui.read;
     if (!r || ui.asking === "hecho") return;
-    commit(merge({ ...model, samples: [...model.samples, { id: newId(), state, pred: r.state, type: r.type, t: Date.now(), emb: r.emb ? pack(Array.from(r.emb)) : null }] }, empty()));
+    commit(merge({ ...model, samples: [...model.samples, { id: newId(), dog: r.dog, state, pred: r.state, type: r.type, t: Date.now(), emb: r.emb ? pack(Array.from(r.emb)) : null }] }, model));
     set({ asking: "hecho" });
   }
   const levels = new Float32Array(60);
@@ -1193,7 +1446,8 @@ function mount(shell) {
       video.remove();
       video = null;
     }
-    if (alive && (ui.cam || Object.keys(ui.seen).length)) set({ cam: false, camText: "", seen: {} });
+    looks = null;
+    if (alive && (ui.cam || Object.keys(ui.seen).length)) set({ cam: false, camText: "", seen: {}, maybe: null, scan: ui.scan?.on ? null : ui.scan });
   }
   const setGest = (g) => {
     gestAt = Date.now();
@@ -1214,7 +1468,8 @@ function mount(shell) {
       set({ cam: true, camText: "Apunta a todo el cuerpo del perro, de lado." });
       await video.play();
       const body = new Body();
-      let prev = null;
+      let prev = null, lost = 0;
+      news = new News();
       while (cam === s) {
         const t = performance.now();
         if (video.paused) await video.play().catch(() => {
@@ -1223,15 +1478,24 @@ function mount(shell) {
         if (video.videoWidth) {
           const r = await eye.look(video);
           if (cam !== s) break;
+          if (ui.scan?.on) {
+            if (!await scanFrame(r, lost += r.dog > 0.3 ? 0 : 1)) {
+              if (cam !== s) break;
+              await new Promise((k) => setTimeout(k, 150));
+              continue;
+            }
+            lost = 0;
+            if (cam !== s) break;
+          }
           const seen = r.dog > 0.3 ? body.push(t, r.kp, video.videoWidth / video.videoHeight, r.posture) : body.push(t, [], 1, null);
           if (r.posture && r.posture === prev) seen.postura = r.posture;
           prev = r.posture;
           const text2 = r.dog <= 0.3 ? "Apunta a todo el cuerpo del perro, de lado." : Object.keys(seen).length ? `Veo: ${names(seen)}.` : "Veo un perro. Encuadra todo su cuerpo, de lado.";
           if (text2 !== ui.camText || JSON.stringify(seen) !== JSON.stringify(ui.seen)) {
-            const news = ["cola", "movimiento"].some((k) => seen[k] && seen[k] !== ui.seen[k]);
             set({ seen, camText: text2 });
-            if (news && !ui.rec && Date.now() - readAt > LOOK_GAP) show(null);
           }
+          narrate(seen);
+          if (r.dog > 0.3) whichDog(r.breed);
         }
         await new Promise((k) => setTimeout(k, Math.max(20, 110 - (performance.now() - t))));
       }
@@ -1241,8 +1505,67 @@ function mount(shell) {
       set({ cam: false, camText: e.name === "NotAllowedError" ? "Sin permiso para usar la cámara. Marca los gestos a mano." : "La cámara no está disponible. Marca los gestos a mano." });
     }
   }
+  function narrate(seen) {
+    const now = Date.now(), f = news.fresh(seen, now);
+    if (!f.length || talking || ui.heard || ui.rec || ui.scan?.on || now - readAt < LOOK_GAP) return;
+    if (f.some((k) => k !== "postura") || ui.ctx || Object.keys(ui.gest).length) {
+      if (show(null)) return;
+    }
+    const t = seen.postura ? tellPose(dog(), seen.postura) : scene(dog(), { gestures: seen });
+    news.mark(seen, now);
+    readAt = now;
+    log("perro", t);
+    say(t);
+  }
+  function whichDog(p) {
+    if (live(model).length < 2 || ui.maybe === "no") return;
+    looks = looks ? looks.map((v, i) => v * 0.9 + p[i] * 0.1) : Array.from(p);
+    const o = another(looks, live(model), dog())?.id || null;
+    if (o !== ui.maybe) set({ maybe: o });
+  }
+  function scanEnd(sum, n) {
+    set({ scan: { dog: dog().id, res: n ? guess(sum.map((v) => v / n)) : null, none: !n } });
+  }
+  async function scanFrame(r, lost) {
+    const c = ui.scan, v = await eye.breed(video, video.videoWidth, video.videoHeight, r);
+    if (ui.scan !== c || !c.on) return true;
+    if (v) {
+      const sum = c.sum ? c.sum.map((x, i) => x + v[i]) : v, n = c.n + 1;
+      if (n < LOOKS) {
+        set({ scan: { ...c, sum, n } });
+        return false;
+      }
+      scanEnd(sum, n);
+    } else if (lost < 60) return false;
+    else scanEnd(null, 0);
+    if (c.own) stopCam();
+    return true;
+  }
+  function scanCam() {
+    if (ui.scan?.on) return;
+    set({ scan: { on: true, own: !ui.cam, sum: null, n: 0 } });
+    if (!ui.cam) startCam().then(() => {
+      if (alive && ui.scan?.on) set({ scan: { err: "No se pudo usar la cámara. Prueba con una foto." } });
+    });
+  }
+  async function scanPhoto(file) {
+    if (!file) return;
+    if (ui.scan?.on) {
+      if (ui.scan.own) stopCam();
+    }
+    const c = { busy: true }, id2 = dog().id;
+    set({ scan: c });
+    try {
+      const b = await createImageBitmap(file), v = await eye.breed(b, b.width, b.height);
+      b.close();
+      if (ui.scan === c && dog().id === id2) scanEnd(v, v ? 1 : 0);
+    } catch (e) {
+      console.error("[sulaki]", e);
+      if (ui.scan === c) set({ scan: { err: "No se pudo leer esa foto. Prueba con otra en JPG o PNG." } });
+    }
+  }
   function tell(text2, rec = null, picked = false) {
-    const msg = String(text2 ?? "").trim().slice(0, 200), r = toDog(msg, model.dog);
+    const msg = String(text2 ?? "").trim().slice(0, 200), r = toDog(msg, dog());
     if (!r) return null;
     lastRec = rec;
     set({ cue: { ...r, own: !!rec, heard: rec && !picked ? msg : "" }, err: "", guess: null });
@@ -1257,8 +1580,8 @@ function mount(shell) {
         if (r.signal === "jugar") await pant();
       }
       if (own) return playback(own);
-      const who = model.dog.name && !r.literal ? `${model.dog.name}, ` : "";
-      for (let i = 0; i < r.repeat && alive; i++) await speak(i ? r.cue : who + r.cue, r);
+      const call = dog().name && !r.literal ? `${dog().name}, ` : "";
+      for (let i = 0; i < r.repeat && alive; i++) await speak(i ? r.cue : call + r.cue, r);
     });
   }
   let recId = 0;
@@ -1289,7 +1612,7 @@ function mount(shell) {
     if (!audio) return set({ rec: "", err: "No se oyó tu voz. Acerca el teléfono y vuelve a grabar." });
     set({ rec: "traduce" });
     try {
-      const r = await voice.transcribe(audio, Object.values(model.dog.cues));
+      const r = await voice.transcribe(audio, Object.values(dog().cues));
       if (!alive || id2 !== recId) return;
       if (!r.text) set({ err: "No se entendió el audio. Graba otra vez o escríbelo." });
       else if (r.sure) tell(r.text, audio);
@@ -1319,24 +1642,40 @@ function mount(shell) {
   if (shell.documents) {
     offs.push(shell.documents.onSerialize?.(() => ({ model })));
     offs.push(shell.documents.onLoad?.((d) => {
-      const m = clean(d?.model || d);
-      m.dog.updatedAt = Date.now();
+      const m = clean(d?.model || d), t = Date.now();
+      m.dogs.forEach((x) => {
+        x.updatedAt = t;
+      });
+      draft = null;
       commit(m);
     }));
   }
   if (shell.agent?.register) {
-    const ctxIds = Object.keys(CONTEXTS), parts = Object.fromEntries(Object.entries(GESTURES).map(([k, g]) => [k, { type: "string", enum: Object.keys(g.o) }]));
+    const ctxIds = Object.keys(CONTEXTS), dogArg = { type: "string", description: "Nombre del perro. Sin él, el que está elegido." };
+    const profile = { name: { type: "string" }, sex: { type: "string", enum: ["macho", "hembra"] }, age: { type: "string", enum: ["adulto", "cachorro"] }, breed: { type: "string", enum: Object.keys(BREEDS) }, ...Object.fromEntries(Object.entries(MORPH).map(([k, v]) => [k, { type: "string", enum: Object.keys(v) }])), cues: { type: "object", properties: Object.fromEntries(INTENTS.map((i) => [i.id, { type: "string" }])) } };
+    const parts = Object.fromEntries(Object.entries(GESTURES).map(([k, g]) => [k, { type: "string", enum: Object.keys(g.o) }]));
     offs.push(shell.agent.register({
       label: "Sulaki Traductor Canino",
       description: "Interpreta el estado probable de un perro a partir de gestos y situación, y convierte frases humanas en señales que el perro puede entender. No diagnostica.",
       tools: [
-        { name: "INTERPRET_DOG", description: "Interpreta al perro según la situación y los gestos observados. Devuelve estado, confianza y motivos.", inputSchema: { type: "object", properties: { context: { type: "string", enum: ctxIds }, gestures: { type: "object", properties: parts } } } },
-        { name: "SAY_TO_DOG", description: "Convierte una frase humana en una señal y la dice en voz alta en este equipo.", inputSchema: { type: "object", properties: { text: { type: "string" } }, required: ["text"] } },
-        { name: "SET_DOG_PROFILE", description: "Cambia nombre, edad, raza, cuerpo o las palabras que el perro ya conoce.", inputSchema: { type: "object", properties: { name: { type: "string" }, age: { type: "string", enum: ["adulto", "cachorro"] }, breed: { type: "string", enum: Object.keys(BREEDS) }, ...Object.fromEntries(Object.entries(MORPH).map(([k, v]) => [k, { type: "string", enum: Object.keys(v) }])), cues: { type: "object", properties: Object.fromEntries(INTENTS.map((i) => [i.id, { type: "string" }])) } } } }
+        { name: "INTERPRET_DOG", description: "Interpreta al perro según la situación y los gestos observados. Devuelve estado, confianza y motivos.", inputSchema: { type: "object", properties: { dog: dogArg, context: { type: "string", enum: ctxIds }, gestures: { type: "object", properties: parts } } } },
+        { name: "SAY_TO_DOG", description: "Convierte una frase humana en una señal y la dice en voz alta en este equipo.", inputSchema: { type: "object", properties: { dog: dogArg, text: { type: "string" } }, required: ["text"] } },
+        { name: "SET_DOG_PROFILE", description: "Cambia nombre, sexo, edad, raza, cuerpo o las palabras que el perro ya conoce.", inputSchema: { type: "object", properties: { dog: dogArg, ...profile } } },
+        { name: "ADD_DOG", description: "Inscribe otro perro y lo deja elegido.", inputSchema: { type: "object", properties: profile, required: ["name"] } }
       ],
-      getSnapshot: () => ({ version: APP_VERSION, dog: model.dog, confirmedReadings: model.samples.length, measuredAccuracy: accuracy(model.samples), scienceReviewed: REVIEWED, listening: ui.on, watching: ui.cam, context: ui.ctx || null, gestures: gestures(), lastReading: ui.read ? { state: ui.read.state, name: STATES[ui.read.state].name, confidence: ui.read.level, why: ui.read.why, tip: STATES[ui.read.state].tip } : null, contexts: Object.fromEntries(ctxIds.map((k) => [k, CONTEXTS[k].label])) }),
+      getSnapshot: () => ({ version: APP_VERSION, dog: dog(), dogs: live(model).map((d) => ({ name: d.name, breed: d.breed, confirmedReadings: model.samples.filter((s) => s.dog === d.id).length })), confirmedReadings: mine().length, measuredAccuracy: accuracy(mine()), scienceReviewed: REVIEWED, listening: ui.on, watching: ui.cam, context: ui.ctx || null, gestures: gestures(), lastReading: ui.read ? { state: ui.read.state, name: STATES[ui.read.state].name, confidence: ui.read.level, why: ui.read.why, narration: ui.read.full, tip: STATES[ui.read.state].tip } : null, contexts: Object.fromEntries(ctxIds.map((k) => [k, CONTEXTS[k].label])) }),
       dispatchAction: async ({ type, payload }) => {
         const p = payload && typeof payload === "object" ? payload : {};
+        if (type === "ADD_DOG") {
+          if (!String(p.name ?? "").trim()) return { success: false, error: "Falta el nombre." };
+          const n = addDog(p);
+          return n ? { success: true, message: `${n.name} ya está en la lista.` } : { success: false, error: `Hay un máximo de ${MAX_DOGS} perros.` };
+        }
+        if (p.dog) {
+          const f = live(model).filter((d) => norm(d.name) === norm(p.dog));
+          if (f.length !== 1) return { success: false, error: f.length ? `Hay varios perros llamados ${p.dog}.` : `No hay ningún perro llamado ${p.dog}.` };
+          pick(f[0].id);
+        }
         if (type === "INTERPRET_DOG") {
           if (p.context && !Object.hasOwn(CONTEXTS, p.context)) return { success: false, error: `Situación desconocida: ${p.context}` };
           const g = Object.fromEntries(Object.entries(p.gestures || {}).filter(([k, v]) => Object.hasOwn(GESTURES, k) && Object.hasOwn(GESTURES[k].o, v)));
@@ -1353,28 +1692,30 @@ function mount(shell) {
           return r ? { success: true, message: `Señal «${r.cue}», tono ${r.toneName}. ${r.body}` } : { success: false, error: "Falta el texto." };
         }
         if (type === "SET_DOG_PROFILE") {
-          commit({ ...model, dog: { ...cleanDog({ ...p, cues: { ...model.dog.cues, ...p.cues || {} } }, model.dog), updatedAt: Date.now() } });
+          flush();
+          putDog(cleanDog({ ...p, cues: { ...dog().cues, ...p.cues || {} } }, dog()));
           return { success: true, message: "Perfil actualizado." };
         }
         return { success: false, error: `Acción desconocida: ${type}` };
       }
     }));
   }
-  const btn = (label, onClick, cls = "", p = {}) => h("button", { type: "button", className: `tc-btn ${cls}`, onClick, ...p }, label);
-  const chip = (label, on, onClick, key) => h("button", { key, type: "button", className: "tc-chip", "aria-pressed": on, onClick }, label);
+  const btn = (label2, onClick, cls = "", p = {}) => h("button", { type: "button", className: `tc-btn ${cls}`, onClick, ...p }, label2);
+  const chip = (label2, on, onClick, key) => h("button", { key, type: "button", className: "tc-chip", "aria-pressed": on, onClick }, label2);
   function Reading() {
     const r = ui.read;
     if (!r) return null;
-    const s = STATES[r.state], [n, label] = LEVEL[r.level];
+    const s = STATES[r.state], [n, label2] = LEVEL[r.level];
     return h(
       "div",
       { className: `tc-read${s.care ? " tc-care" : ""}`, "aria-live": "polite" },
       h("p", { className: "tc-kind" }, `${r.type ? SOUNDS[r.type] : "Gestos"} de ${dogName()}: ${s.name.toLowerCase()}`),
+      r.scene && h("p", null, r.scene),
       h("p", { className: "tc-say" }, `«${r.say}»`),
-      h("p", { className: "tc-conf" }, [1, 2, 3].map((i) => h("i", { key: i, className: i <= n ? "on" : "" })), label),
+      h("p", { className: "tc-conf" }, [1, 2, 3].map((i) => h("i", { key: i, className: i <= n ? "on" : "" })), label2),
       h("p", { className: "tc-why" }, `Por: ${r.why.join(", ") || "indicios débiles"}.${r.alt && r.level !== "alta" ? ` También podría ser: ${STATES[r.alt].name.toLowerCase()}.` : ""}`),
       h("p", { className: "tc-tip" }, s.tip),
-      ui.asking === "hecho" ? h("p", { className: "tc-note" }, `Anotado. Se tendrá en cuenta con ${dogName()}.`) : ui.asking === "otra" ? h("div", { className: "tc-chips" }, Object.entries(STATES).filter(([k]) => k !== r.state).map(([k, v]) => chip(v.name, false, () => confirmAs(k), k))) : h("div", { className: "tc-chips" }, chip("Acertó", false, () => confirmAs(r.state), "y"), chip("Era otra cosa", false, () => set({ asking: "otra" }), "n"))
+      ui.asking === "hecho" ? h("p", { className: "tc-note" }, `Anotado. Se tendrá en cuenta con ${dogName()}.`) : ui.asking === "otra" ? h("div", { className: "tc-chips" }, Object.entries(STATES).filter(([k]) => k !== r.state).map(([k, v]) => chip(v.name, false, () => confirmAs(k), k))) : h("div", { className: "tc-chips" }, chip("Acertó", false, () => confirmAs(r.state), "y"), chip("Era otra cosa", false, () => set({ asking: "otra" }), "n"), cfg.voice && chip("Oír otra vez", false, () => say(r.full), "o"))
     );
   }
   function View() {
@@ -1387,6 +1728,16 @@ function mount(shell) {
       }
     }, [ui.cam]);
     return ui.cam ? h("div", { ref: box, className: "tc-view" }) : null;
+  }
+  function Pick() {
+    const l = live(model), m = l.find((d) => d.id === ui.maybe);
+    if (l.length < 2) return null;
+    return h(
+      React.Fragment,
+      null,
+      h("div", { className: "tc-chips", role: "group", "aria-label": "¿Con quién estás?", "data-t": "pick" }, l.map((d) => chip(label(d), d.id === dog().id, () => pick(d.id), d.id))),
+      m && h("div", { className: "tc-cue", role: "status", "data-t": "maybe" }, h("p", { className: "tc-kind" }, `Parece que la cámara ve a ${label(m)}, no a ${label(dog())}.`), h("div", { className: "tc-chips" }, chip(`Es ${label(m)}`, false, () => pick(m.id), "a"), chip(`Es ${label(dog())}`, false, () => set({ maybe: "no" }), "b")))
+    );
   }
   function Talk() {
     const [txt, setTxt] = React.useState("");
@@ -1412,7 +1763,8 @@ function mount(shell) {
       h(
         "section",
         { className: "tc-card" },
-        h("h2", null, "Tu perro dice"),
+        h("h2", null, `${dog().name || (dog().sex === "hembra" ? "Tu perra" : "Tu perro")} dice`),
+        h(Pick),
         h(View),
         ui.camText && h("p", { className: "tc-status", role: "status", "data-t": "cam" }, ui.camText),
         h("canvas", { ref, className: "tc-wave", "aria-hidden": true }),
@@ -1474,7 +1826,7 @@ function mount(shell) {
       { className: "tc-card tc-wide" },
       h("h2", null, "¿Qué ves en su cuerpo?"),
       h("p", { className: "tc-note" }, "La cámara reconoce la postura, la altura de la cola y el movimiento. La reverencia, las orejas, la boca y la mirada las marcas tú. Lo que marcas aquí manda durante 90 segundos."),
-      limits(model.dog).map((t) => h("p", { key: t, className: "tc-note" }, t)),
+      limits(dog()).map((t) => h("p", { key: t, className: "tc-note" }, t)),
       Object.entries(GESTURES).map(([p, d]) => h("fieldset", { key: p }, h("legend", null, d.label), h("div", { className: "tc-chips" }, Object.entries(d.o).map(([k, [t]]) => chip(t, ui.gest[p] === k, () => {
         const g = { ...ui.gest };
         if (g[p] === k) delete g[p];
@@ -1486,46 +1838,131 @@ function mount(shell) {
       }, "tc-main"))
     );
   }
+  function Looks({ use }) {
+    const c = ui.scan, file = React.useRef(null), r = c?.res;
+    const name = (id2) => BREEDS[id2].name, pc = (p) => `${Math.round(p * 100)} %`, bits = r && Object.entries(r.body), [a, ...rest2] = r ? r.top : [];
+    const plain = (k, v) => `${{ size: "tamaño", ears: "orejas", tail: "cola", skull: "hocico" }[k]} ${MORPH[k][v].replace(/ \(.*/, "").toLowerCase()}`;
+    return h(
+      "div",
+      { className: "tc-scan" },
+      h("h2", null, "Reconocer su raza"),
+      !c && h("p", { className: "tc-note" }, `Mira su cuerpo y busca entre ${new Set(CLASSES).size} razas la que más se le parece. Mejor de lado, entero y con buena luz.`),
+      c?.on && h(React.Fragment, null, h(View), h("p", { className: "tc-status", role: "status" }, c.n ? `Mirando… ${c.n} de ${LOOKS}` : ui.cam ? "Apunta a todo el cuerpo del perro, de lado." : ui.camText)),
+      c?.busy && h("p", { className: "tc-status", role: "status" }, "Mirando la foto…"),
+      c?.none && h("p", { className: "tc-err", role: "alert" }, "No se vio ningún perro. Acércate, busca más luz o prueba con otra foto."),
+      c?.err && h("p", { className: "tc-err", role: "alert" }, c.err),
+      r && h(
+        "div",
+        { className: "tc-cue", "aria-live": "polite", "data-t": "breedres" },
+        h("p", { className: "tc-kind" }, r.sure ? "Se parece mucho a" : "Referencia más cercana"),
+        h("p", { className: "tc-say" }, name(a.id)),
+        h("p", null, `Parecido: ${pc(a.p)}.${rest2.some((x) => x.p >= 0.05) ? ` También: ${rest2.filter((x) => x.p >= 0.05).map((x) => `${name(x.id)} (${pc(x.p)})`).join(", ")}.` : ""}`),
+        bits.some(([, v]) => v) && h("p", null, `Cuerpo que sugiere la imagen: ${bits.filter(([, v]) => v).map(([k, v]) => plain(k, v)).join(", ")}.`),
+        h("p", { className: "tc-note" }, `${r.sure ? "" : "Puede ser mestizo o de una raza que la app no conoce. "}Es un parecido visual, no una prueba genética.`),
+        h(
+          "div",
+          { className: "tc-chips" },
+          chip(`Es ${name(a.id)}`, false, () => use({ breed: a.id, near: "", ...Object.fromEntries(Object.keys(MORPH).map((k) => [k, BREEDS[a.id][k]])) }), "a"),
+          chip("Es mestizo o de otra raza", false, () => use({ breed: "mestizo", near: a.id, ...Object.fromEntries(bits.filter(([, v]) => v)) }), "b")
+        )
+      ),
+      h("input", { ref: file, type: "file", accept: "image/*", hidden: true, "data-t": "photo", onChange: (e) => {
+        const f = e.target.files[0];
+        e.target.value = "";
+        scanPhoto(f);
+      } }),
+      h(
+        "div",
+        { className: "tc-row" },
+        c?.on ? btn("Cancelar", () => c.own ? stopCam() : set({ scan: null })) : btn(r || c?.none ? "Mirar otra vez" : "Usar la cámara", scanCam, r ? "" : "tc-main", { disabled: !!c?.busy, "data-t": "scan" }),
+        btn("Elegir una foto", () => file.current.click(), "", { disabled: !!c?.busy })
+      )
+    );
+  }
+  function Dogs() {
+    const l = live(model), m = dog();
+    return h(
+      "div",
+      { className: "tc-stack" },
+      h(
+        "section",
+        { className: "tc-card tc-wide" },
+        h("h2", null, l.length > 1 ? `Mis perros (${l.length})` : "Mis perros"),
+        h("div", { className: "tc-chips", role: "group", "aria-label": "Perro elegido", "data-t": "dogs" }, l.map((d) => chip(`${label(d)}${d.breed && d.breed !== "mestizo" ? `, ${BREEDS[d.breed].name}` : ""}`, d.id === m.id, () => pick(d.id), d.id))),
+        l.length < MAX_DOGS ? btn("Añadir otro perro", () => {
+          addDog();
+          setTimeout(() => document.querySelector(".kimos-sulaki input[name=nombre]")?.focus(), 50);
+        }, "tc-fit", { "data-t": "add" }) : h("p", { className: "tc-note" }, `Puedes tener hasta ${MAX_DOGS} perros en cada documento.`),
+        h("p", { className: "tc-note" }, "Cada perro guarda su raza, sus palabras y lo que la app aprende de él.")
+      ),
+      h(Dog, { key: m.id })
+    );
+  }
   function Dog() {
-    const [d, setD] = React.useState(model.dog);
-    const n = model.samples.length, a = accuracy(model.samples), [ask, setAsk] = React.useState(false);
+    const [d, setD] = React.useState(dog());
+    const n = mine().length, a = accuracy(mine()), [ask, setAsk] = React.useState(""), several = live(model).length > 1;
     React.useEffect(() => {
-      setD(model.dog);
-    }, [model.dog.updatedAt]);
+      setD(dog());
+      draft = null;
+    }, [dog().updatedAt]);
+    const edit = (p) => {
+      draft = { ...d, ...p };
+      setD(draft);
+    };
+    const use = (p) => {
+      draft = { ...d, ...p };
+      flush();
+      set({ scan: null });
+      shell.notify({ level: "success", text: "Raza y cuerpo guardados. Puedes corregirlos abajo." });
+    };
     return h(
       "form",
       { className: "tc-card tc-wide", onSubmit: (e) => {
         e.preventDefault();
-        commit({ ...model, dog: { ...cleanDog(d), updatedAt: Date.now() } });
+        draft = d;
+        flush();
         shell.notify({ level: "success", text: "Perfil guardado." });
       } },
-      h("h2", null, "Perfil"),
+      h("h2", null, d.name ? `Perfil de ${d.name}` : "Perfil"),
       h(
         "div",
         { className: "tc-grid" },
-        h("label", { className: "tc-f" }, "Nombre", h("input", { name: "nombre", value: d.name, maxLength: 24, onChange: (e) => setD({ ...d, name: e.target.value }) })),
-        h("label", { className: "tc-f" }, "Edad", h("select", { value: d.age, onChange: (e) => setD({ ...d, age: e.target.value }) }, h("option", { value: "adulto" }, "Adulto"), h("option", { value: "cachorro" }, "Cachorro (menos de un año)"))),
+        h("label", { className: "tc-f" }, "Nombre", h("input", { name: "nombre", value: d.name, maxLength: 24, autoComplete: "off", onChange: (e) => edit({ name: e.target.value }) })),
+        h("label", { className: "tc-f" }, "Sexo", h("select", { value: d.sex, "data-t": "sex", onChange: (e) => edit({ sex: e.target.value }) }, h("option", { value: "" }, "Sin indicar"), h("option", { value: "macho" }, "Macho"), h("option", { value: "hembra" }, "Hembra"))),
+        h("label", { className: "tc-f" }, "Edad", h("select", { value: d.age, onChange: (e) => edit({ age: e.target.value }) }, h("option", { value: "adulto" }, "Adulto"), h("option", { value: "cachorro" }, "Cachorro")))
+      ),
+      h(Looks, { use }),
+      h("h2", null, "Raza y cuerpo"),
+      h(
+        "div",
+        { className: "tc-grid" },
         h("label", { className: "tc-f" }, "Raza", h("select", { value: d.breed, "data-t": "breed", onChange: (e) => {
           const b = BREEDS[e.target.value];
-          setD({ ...d, breed: e.target.value, ...b ? Object.fromEntries(Object.keys(MORPH).map((k) => [k, b[k]])) : {} });
+          edit({ breed: e.target.value, near: "", ...b ? Object.fromEntries(Object.keys(MORPH).map((k) => [k, b[k]])) : {} });
         } }, h("option", { value: "" }, "Sin indicar"), Object.entries(BREEDS).map(([k, b]) => h("option", { key: k, value: k }, b.name)))),
-        [["size", "Tamaño"], ["ears", "Orejas"], ["tail", "Cola"], ["skull", "Hocico"]].map(([k, t]) => h("label", { key: k, className: "tc-f" }, t, h("select", { value: d[k], onChange: (e) => setD({ ...d, [k]: e.target.value }) }, Object.entries(MORPH[k]).map(([v, n2]) => h("option", { key: v, value: v }, n2)))))
+        [["size", "Tamaño"], ["ears", "Orejas"], ["tail", "Cola"], ["skull", "Hocico"]].map(([k, t]) => h("label", { key: k, className: "tc-f" }, t, h("select", { value: d[k], "data-t": k, onChange: (e) => edit({ [k]: e.target.value }) }, Object.entries(MORPH[k]).map(([v, n2]) => h("option", { key: v, value: v }, n2)))))
       ),
-      BREEDS[d.breed]?.origin && h("p", { className: "tc-note" }, `${BREEDS[d.breed].name}. Origen: ${BREEDS[d.breed].origin}. Función original: ${BREEDS[d.breed].job}.`),
+      d.near && h("p", { className: "tc-note", "data-t": "near" }, `Referencia más cercana: ${BREEDS[d.near].name}.`),
+      BREEDS[d.breed]?.origin && h("p", { className: "tc-note" }, `${BREEDS[d.breed].name}. Origen: ${BREEDS[d.breed].origin}. Función original: ${BREEDS[d.breed].job}.${CLASSES.includes(d.breed) ? "" : " La cámara todavía no reconoce esta raza."}`),
       limits(d).map((t) => h("p", { key: t, className: "tc-note" }, t)),
       h("h2", null, "Palabras que ya conoce"),
       h("p", { className: "tc-note" }, "Si usas otra palabra, escríbela. La app dirá la tuya."),
-      h("div", { className: "tc-grid" }, INTENTS.map((i) => h("label", { key: i.id, className: "tc-f" }, i.cue.replace(/[¡!]/g, ""), h("input", { name: i.id, placeholder: i.cue, maxLength: 30, value: d.cues[i.id] || "", onChange: (e) => setD({ ...d, cues: { ...d.cues, [i.id]: e.target.value } }) })))),
+      h("div", { className: "tc-grid" }, INTENTS.map((i) => h("label", { key: i.id, className: "tc-f" }, i.cue.replace(/[¡!]/g, ""), h("input", { name: i.id, placeholder: i.cue, maxLength: 30, value: d.cues[i.id] || "", onChange: (e) => edit({ cues: { ...d.cues, [i.id]: e.target.value } }) })))),
       h("div", { className: "tc-row" }, h("button", { className: "tc-btn tc-main tc-fit" }, "Guardar")),
       h("h2", null, "Lo aprendido"),
       h("p", { className: "tc-note" }, n ? `${n} ${n > 1 ? "lecturas confirmadas" : "lectura confirmada"}. Ajustan las siguientes.` : "Aún no hay lecturas confirmadas. Responde «Acertó» o «Era otra cosa» después de cada lectura."),
       a.n > 0 && h("p", { "data-t": "acc" }, `Acierto con ${dogName()}: ${a.hits} de ${a.n}${a.n < 8 ? ". Son pocas respuestas para sacar conclusiones." : a.cap ? ". Es bajo: por ahora todas las lecturas saldrán con confianza baja." : "."}`),
-      n > 0 && (ask ? h("div", { className: "tc-row" }, btn("Cancelar", () => setAsk(false), "tc-fit"), btn(`Borrar ${n} para todo el equipo`, () => {
-        commit({ ...model, samples: [], clearedAt: Date.now() });
-        setAsk(false);
-      }, "tc-danger tc-fit")) : btn("Borrar lo aprendido", () => setAsk(true), "tc-fit")),
-      h("p", { className: "tc-note" }, "La app interpreta emociones probables, no pensamientos. No sustituye a un veterinario ni a un educador canino, y no sirve para decidir si es seguro acercarse a un perro."),
-      h("p", { className: "tc-note" }, "El sonido y la imagen del perro se analizan en este equipo y no se envían. Tu grabación también se transcribe aquí y no se guarda. En KIMOS, el modelo de dictado se descarga una vez de GitHub; tu voz nunca se envía. Al confirmar un sonido se guarda en el documento una huella numérica, no el audio. La voz que oyes es la del sistema; en algunos navegadores se genera en internet.")
+      ask ? h("div", { className: "tc-row" }, btn("Cancelar", () => setAsk(""), "tc-fit"), btn(ask === "todo" ? `Quitar a ${label(dog())} y lo aprendido, para todo el equipo` : `Borrar ${n} para todo el equipo`, () => {
+        if (ask === "todo") removeDog(d.id);
+        else {
+          flush();
+          putDog({ ...dog(), clearedAt: Date.now() });
+          commit(merge(model, model));
+          setAsk("");
+        }
+      }, "tc-danger tc-fit")) : (n > 0 || several) && h("div", { className: "tc-row" }, n > 0 && btn("Borrar lo aprendido", () => setAsk("datos"), "tc-fit"), several && btn("Quitar este perro", () => setAsk("todo"), "tc-fit", { "data-t": "remove" })),
+      h("p", { className: "tc-note" }, "La app interpreta emociones probables, no pensamientos. No sustituye a un veterinario ni a un educador canino, y no sirve para decidir si es seguro acercarse a un perro. La raza tampoco dice si un perro es peligroso."),
+      h("p", { className: "tc-note" }, "El sonido, la imagen y las fotos del perro se analizan en este equipo; no se envían ni se guardan. Tu grabación también se transcribe aquí y no se guarda. En KIMOS, el modelo de dictado se descarga una vez de GitHub; tu voz nunca se envía. Al confirmar un sonido se guarda en el documento una huella numérica, no el audio. La voz que oyes es la del sistema; en algunos navegadores se genera en internet.")
     );
   }
   function Science() {
@@ -1539,7 +1976,7 @@ function mount(shell) {
       h("ul", { className: "tc-ev" }, EVIDENCE.map(([claim, use, grade, cite, doi]) => h("li", { key: doi }, h("p", { className: "tc-kind" }, claim), h("p", null, use), h("p", { className: "tc-note" }, `${GRADE[grade]}. `, h("a", { href: `https://doi.org/${doi}`, target: "_blank", rel: "noopener noreferrer" }, cite)))))
     );
   }
-  const TABS = [["hablar", "Conversar", Talk], ["gestos", "Gestos", Gestures], ["perro", "Mi perro", Dog], ["ciencia", "Ciencia", Science]];
+  const TABS = [["hablar", "Conversar", Talk], ["gestos", "Gestos", Gestures], ["perro", "Mis perros", Dogs], ["ciencia", "Ciencia", Science]];
   function Component() {
     const [, force] = React.useState(0);
     React.useEffect(() => {
@@ -1558,8 +1995,11 @@ function mount(shell) {
       h(
         "header",
         { className: "tc-hd" },
-        h("div", { className: "tc-title" }, h("span", null, model.dog.name || "Sulaki"), h("span", { className: "tc-ver", title: `Sulaki Traductor Canino v${APP_VERSION}` }, `v${APP_VERSION}`)),
-        h("div", { className: "tc-tabs", role: "tablist" }, TABS.map(([k, t]) => h("button", { key: k, type: "button", role: "tab", "aria-selected": ui.tab === k, onClick: () => set({ tab: k }) }, t))),
+        h("div", { className: "tc-title" }, h("span", null, dog().name || "Sulaki"), h("span", { className: "tc-ver", title: `Sulaki Traductor Canino v${APP_VERSION}` }, `v${APP_VERSION}`)),
+        h("div", { className: "tc-tabs", role: "tablist" }, TABS.map(([k, t]) => h("button", { key: k, type: "button", role: "tab", "aria-selected": ui.tab === k, onClick: () => {
+          flush();
+          set({ tab: k });
+        } }, t))),
         h("div", { className: "tc-act" }, btn(cfg.voice ? "Voz activada" : "Voz apagada", () => applyCfg({ ...cfg, voice: !cfg.voice }), "tc-sm", { "aria-pressed": cfg.voice }))
       ),
       h("div", { className: "tc-body", ref: body }, h(Tab))
@@ -1568,6 +2008,7 @@ function mount(shell) {
   return {
     Component,
     unmount() {
+      flush();
       alive = false;
       recId++;
       clearInterval(poll);

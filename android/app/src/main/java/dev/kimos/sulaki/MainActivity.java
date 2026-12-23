@@ -14,6 +14,7 @@ import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.PermissionRequest;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -45,6 +46,7 @@ public class MainActivity extends Activity {
     private TextToSpeech tts;
     private boolean ttsReady;
     private PermissionRequest pendingWeb;
+    private ValueCallback<Uri[]> pendingFile;
     private static long lastGone;
 
     @Override
@@ -109,6 +111,20 @@ public class MainActivity extends Activity {
             public void onPermissionRequest(PermissionRequest r) {
                 runOnUiThread(() -> askFor(r));
             }
+
+            /** Foto del perro para reconocer su raza: el selector del sistema da acceso solo a la imagen elegida. */
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (pendingFile != null) pendingFile.onReceiveValue(null);
+                pendingFile = cb;
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), 2);
+                } catch (android.content.ActivityNotFoundException e) {
+                    pendingFile = null;
+                    return false;
+                }
+                return true;
+            }
         });
         tts = new TextToSpeech(this, s -> {
             ttsReady = s == TextToSpeech.SUCCESS;
@@ -166,6 +182,14 @@ public class MainActivity extends Activity {
             if (ok) pendingWeb.grant(pendingWeb.getResources()); else pendingWeb.deny();
             pendingWeb = null;
         }
+    }
+
+    @Override
+    protected void onActivityResult(int code, int res, Intent data) {
+        super.onActivityResult(code, res, data);
+        if (code != 2 || pendingFile == null) return;
+        pendingFile.onReceiveValue(res == RESULT_OK && data != null && data.getData() != null ? new Uri[] {data.getData()} : null);
+        pendingFile = null;
     }
 
     private void js(String code) {
