@@ -1,0 +1,46 @@
+{
+  "id": "sulaki-traductor-canino",
+  "name": "Sulaki Traductor Canino",
+  "version": "1.0.0",
+  "description": "Traductor e intercomunicador en tiempo real entre perros y personas. Escucha ladridos, gemidos y gruñidos, mira la postura, la cola y el movimiento, y dice en voz y texto el estado probable del perro, con su confianza y sus motivos. En sentido contrario, escribe o graba un audio y lo convierte en un silbo propio, una palabra, un tono y un gesto que el perro puede aprender. Se ajusta a la raza, al cuerpo y a cada perro, y muestra cuánto acierta con él. Todo se analiza en el equipo. No diagnostica ni sustituye a un veterinario.",
+  "icon": "🐕",
+  "author": "kimos",
+  "entry": "dist/index.js",
+  "css": "dist/index.css",
+  "appShellApi": "1.x",
+  "multiInstance": true,
+  "permissions": [
+    "instance.read",
+    "instance.write",
+    "agent.control"
+  ],
+  "configSchema": {
+    "title": "Sulaki Traductor Canino",
+    "fields": [
+      {
+        "key": "voice",
+        "label": "Decir las lecturas en voz alta",
+        "type": "boolean"
+      },
+      {
+        "key": "sounds",
+        "label": "Silbos y sonidos para el perro",
+        "type": "boolean"
+      }
+    ]
+  },
+  "defaultConfig": {
+    "voice": true,
+    "sounds": true
+  },
+  "assets": [
+    "ia/ort.wasm.bundle.min.mjs",
+    "ia/ort-wasm-simd-threaded.wasm",
+    "ia/oido.bin",
+    "ia/postura.bin",
+    "ia/voz-worker.js",
+    "ia/voz-es.bin",
+    "ia/mic-worklet.js",
+    "ia/LICENCIA.txt"
+  ]
+}

@@ -1,0 +1,23 @@
+buildscript {
+    repositories { google(); mavenCentral() }
+    dependencies { classpath 'com.android.tools.build:gradle:8.7.3' }
+}
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'dev.kimos.sulaki'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.kimos.sulaki'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    // No depurable. Va firmado con la clave de desarrollo: para Google Play hace falta una propia.
+    buildTypes { release { signingConfig signingConfigs.debug; minifyEnabled false } }
+    // El APK lleva el mismo bundle que KIMOS más un host mínimo (npm run build genera host/www).
+    sourceSets { main.assets.srcDirs = ['../../host/www'] }
+    androidResources { noCompress 'bin' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

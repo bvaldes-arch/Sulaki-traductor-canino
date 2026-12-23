@@ -1,0 +1,11 @@
+<resources>
+    <color name="fondo">#F6F7F9</color>
+    <color name="acento">#34FBF5</color>
+    <style name="Canino" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/fondo</item>
+        <item name="android:statusBarColor">@color/fondo</item>
+        <item name="android:windowLightStatusBar">@bool/claro</item>
+        <item name="android:navigationBarColor">@color/fondo</item>
+    </style>
+    <bool name="claro">true</bool>
+</resources>

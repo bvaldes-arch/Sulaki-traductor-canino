@@ -1,0 +1,90 @@
+/* Sulaki Traductor Canino — estilos con scope .kimos-sulaki.
+ * Toda la paleta sale de los tokens del tema del host (APP-SPEC §9). */
+.kimos-sulaki {
+  --tc-fg: hsl(var(--foreground, 220 25% 6%));
+  --tc-muted: hsl(var(--muted-foreground, 215 20% 32%));
+  --tc-accent: hsl(var(--primary, 178 96% 59%));
+  --tc-accent-fg: hsl(var(--primary-foreground, 220 20% 10%));
+  --tc-tint: hsl(var(--primary, 178 96% 59%) / .16);
+  --tc-soft: hsl(var(--border, 214.3 18% 72%) / .45);
+  --tc-line: hsl(var(--border, 214.3 18% 72%));
+  --tc-silver: hsl(var(--muted, 220 14% 89%));
+  --tc-bg: hsl(var(--background, 220 20% 97%));
+  --tc-glass: hsl(var(--card, 0 0% 100%) / .72);
+  --tc-r: var(--radius, .5rem);
+  --tc-sh: var(--shadow-sm, 0 1px 2px 0 hsl(220 20% 10% / .05));
+  --tc-err: #B42318;
+  height: 100%; display: flex; flex-direction: column; overflow: hidden; container-type: inline-size;
+  font: 400 15px/1.5 'Inter', system-ui, -apple-system, sans-serif; color: var(--tc-fg); background: transparent;
+}
+.dark .kimos-sulaki { --tc-err: #F87171; }
+.kimos-sulaki *, .kimos-sulaki *::before, .kimos-sulaki *::after { box-sizing: border-box; }
+.kimos-sulaki [hidden] { display: none; }
+.kimos-sulaki p, .kimos-sulaki h2 { margin: 0; }
+.kimos-sulaki button, .kimos-sulaki input, .kimos-sulaki select { font: inherit; color: inherit; }
+.kimos-sulaki :focus-visible { outline: 2px solid var(--tc-fg); outline-offset: 2px; }
+.kimos-sulaki .tc-hd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--tc-soft); flex-shrink: 0; }
+.kimos-sulaki .tc-title { display: flex; align-items: baseline; gap: 8px; min-width: 0; font-weight: 600; }
+.kimos-sulaki .tc-title span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kimos-sulaki .tc-ver { flex: none; font: 500 11px/1 'Inter', sans-serif; color: var(--tc-muted); border: 1px solid var(--tc-soft); border-radius: 999px; padding: 3px 7px; background: var(--tc-glass); }
+.kimos-sulaki .tc-tabs { display: flex; gap: 2px; padding: 4px; border-radius: var(--tc-r); background: var(--tc-silver); }
+.kimos-sulaki .tc-tabs button { border: 0; background: none; min-height: 36px; padding: 0 16px; border-radius: calc(var(--tc-r) - 2px); font-weight: 500; color: var(--tc-muted); cursor: pointer; white-space: nowrap; }
+.kimos-sulaki .tc-tabs button[aria-selected=true] { background: var(--tc-bg); color: var(--tc-fg); box-shadow: var(--tc-sh); }
+.kimos-sulaki .tc-act { display: flex; justify-content: flex-end; }
+.kimos-sulaki .tc-body { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
+.kimos-sulaki .tc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; max-width: 1080px; margin: auto; }
+.kimos-sulaki .tc-card { background: var(--tc-glass); backdrop-filter: blur(10px); border: 1px solid var(--tc-soft); border-radius: calc(var(--tc-r) + 4px); box-shadow: var(--tc-sh); padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.kimos-sulaki .tc-wide { max-width: 720px; margin: auto; }
+.kimos-sulaki h2 { font-size: 15px; font-weight: 600; }
+.kimos-sulaki .tc-wave { width: 100%; height: 48px; display: block; color: var(--tc-fg); }
+.kimos-sulaki .tc-status { color: var(--tc-muted); }
+.kimos-sulaki .tc-read, .kimos-sulaki .tc-cue { display: grid; gap: 8px; padding: 16px; border-radius: var(--tc-r); background: var(--tc-tint); }
+.kimos-sulaki .tc-care { background: var(--tc-bg); border: 2px solid var(--tc-err); }
+.kimos-sulaki .tc-kind { font-weight: 600; }
+.kimos-sulaki .tc-say { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; text-wrap: balance; overflow-wrap: anywhere; }
+.kimos-sulaki .tc-conf { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.kimos-sulaki .tc-conf i { width: 24px; height: 7px; border-radius: 4px; border: 1.5px solid currentColor; }
+.kimos-sulaki .tc-conf i.on { background: currentColor; }
+.kimos-sulaki .tc-tip { border-top: 1px solid var(--tc-line); padding-top: 8px; }
+.kimos-sulaki .tc-note { color: var(--tc-muted); font-size: 14px; }
+.kimos-sulaki .tc-read .tc-note, .kimos-sulaki .tc-cue .tc-note { color: inherit; }
+.kimos-sulaki .tc-err { color: var(--tc-err); }
+.kimos-sulaki .tc-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.kimos-sulaki .tc-row > * { flex: 1; min-width: 0; }
+.kimos-sulaki .tc-btn { min-height: 44px; padding: 0 16px; border-radius: var(--tc-r); border: 1px solid var(--tc-line); background: var(--tc-bg); font-weight: 600; cursor: pointer; }
+.kimos-sulaki .tc-btn:disabled { opacity: .6; cursor: default; }
+.kimos-sulaki .tc-main { background: var(--tc-accent); color: var(--tc-accent-fg); border-color: transparent; }
+.kimos-sulaki .tc-danger { color: var(--tc-err); border-color: currentColor; }
+.kimos-sulaki .tc-fit { flex: none; justify-self: start; }
+.kimos-sulaki .tc-sm { min-height: 36px; font-weight: 500; font-size: 14px; white-space: nowrap; }
+.kimos-sulaki .tc-f { display: grid; gap: 4px; font-size: 14px; font-weight: 500; }
+.kimos-sulaki input, .kimos-sulaki select { height: 44px; width: 100%; border-radius: var(--tc-r); border: 1px solid var(--tc-line); background: var(--tc-bg); padding: 0 12px; font-size: 16px; font-weight: 400; }
+.kimos-sulaki input::placeholder { color: var(--tc-muted); opacity: .8; }
+.kimos-sulaki option { color: var(--tc-fg); background: var(--tc-bg); }
+.kimos-sulaki .tc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.kimos-sulaki fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.kimos-sulaki legend { font-weight: 600; padding: 0 0 8px; }
+.kimos-sulaki .tc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kimos-sulaki .tc-chip { min-height: 44px; padding: 6px 16px; border-radius: 22px; border: 1px solid var(--tc-line); background: var(--tc-bg); cursor: pointer; }
+.kimos-sulaki .tc-chip[aria-pressed=true] { background: var(--tc-accent); color: var(--tc-accent-fg); border-color: transparent; font-weight: 600; }
+.kimos-sulaki .tc-video { width: 100%; max-height: 320px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--tc-r); }
+@keyframes tc-pulse { 50% { opacity: .65; } }
+.kimos-sulaki .tc-rec { background: var(--tc-fg); color: var(--tc-bg); animation: tc-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .kimos-sulaki .tc-rec { animation: none; } }
+.kimos-sulaki .tc-ev { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.kimos-sulaki .tc-ev li { display: grid; gap: 4px; padding-top: 16px; border-top: 1px solid var(--tc-soft); }
+.kimos-sulaki a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.kimos-sulaki .tc-foot { position: sticky; bottom: -16px; padding: 12px 0; background: hsl(var(--card, 0 0% 100%)); }
+.kimos-sulaki .tc-log { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow: auto; }
+.kimos-sulaki .tc-log p { padding: 8px 12px; border-radius: 14px; max-width: 85%; overflow-wrap: anywhere; }
+.kimos-sulaki .tc-log .tc-note { padding: 0; max-width: none; }
+.kimos-sulaki .tc-perro { align-self: flex-start; background: var(--tc-tint); }
+.kimos-sulaki .tc-humano { align-self: flex-end; background: var(--tc-silver); }
+@container (max-width: 860px) {
+  .kimos-sulaki .tc-hd { grid-template-columns: 1fr auto; }
+  .kimos-sulaki .tc-tabs { grid-column: 1 / -1; order: 3; overflow-x: auto; }
+  .kimos-sulaki .tc-tabs button { flex: 1; min-height: 44px; }
+  .kimos-sulaki .tc-sm { min-height: 44px; }
+  .kimos-sulaki .tc-two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) { .kimos-sulaki .tc-tabs button { flex: 1 1 auto; padding-inline: 6px; } }

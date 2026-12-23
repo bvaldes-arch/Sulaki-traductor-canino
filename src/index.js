@@ -1,0 +1,343 @@
+// Sulaki Traductor Canino — bundle ESM para el AppShell de KIMOS. Usa el React del host.
+import { STATES, CONTEXTS, GESTURES, SOUNDS, interpret } from './engine.js';
+import { INTENTS, toDog } from './human.js';
+import { Ear, Eye, useAssets, MAX_REC } from './ear.js';
+import { Body } from './body.js';
+import { Voice } from './voice.js';
+import { speak, hush } from './platform.js';
+import { whistle, pant, trim, playback, close as closeAudio } from './sounds.js';
+import { BREEDS, MORPH, limits } from './razas.js';
+import { EVIDENCE, GRADE, REVIEWED } from './ciencia.js';
+import { empty, clean, cleanDog, merge, sign, pack, unpack, accuracy } from './model.js';
+
+// Mantener en sincronía con manifest.json (y con el catálogo raíz).
+const APP_VERSION = '1.0.0';
+const LEVEL = { baja: [1, 'Confianza baja'], media: [2, 'Confianza media'], alta: [3, 'Confianza alta'] };
+const LOOK_GAP = 15e3; // tiempo mínimo entre lecturas que nacen solo de la cámara
+const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+
+export default function mount(shell) {
+  const React = globalThis.React;
+  const h = React.createElement;
+  useAssets((p) => shell.assetUrl(p));
+
+  // ── Estado (closure: una copia por ventana) ───────────────────────────
+  let model = empty();
+  let ui = { tab: 'hablar', on: false, busy: false, status: 'Toca «Escuchar» y deja el equipo cerca del perro.', heard: false, read: null, asking: 'no', cue: null, log: [], ctx: '', gest: {}, seen: {}, cam: false, camText: '', rec: '', guess: null, err: '', loaded: false };
+  let cfg = { voice: true, sounds: true };
+  let ctxAt = 0, gestAt = 0, readAt = 0, alive = true, cam = null, video = null, lastRec = null, warned = false;
+  const voice = new Voice((p) => shell.assetUrl(p));
+  const subs = new Set();
+  const emit = () => subs.forEach((f) => f((n) => n + 1));
+  const set = (p) => { if (!alive) return; ui = { ...ui, ...p }; emit(); };
+  const dogName = () => model.dog.name || 'tu perro';
+  const log = (who, text) => set({ log: [...ui.log, { id: newId(), who, text }].slice(-12) });
+
+  // ── Guardado: leer, fusionar, escribir; en cadena para no cruzarse ────
+  let timer = null, chain = Promise.resolve();
+  const canSave = !!(shell.app && shell.app.instanceId) && !!shell.saveData;
+  const sync = (write) => (chain = chain.then(async () => {
+    if (!canSave) return;
+    try {
+      const raw = await shell.loadData();
+      const before = sign(model);
+      model = merge(model, clean(raw));
+      if (write) await shell.saveData({ ...(raw && typeof raw === 'object' ? raw : {}), ...model });
+      warned = false;
+      if (sign(model) !== before || !ui.loaded) { title(); set({ loaded: true }); }
+    } catch (e) {
+      console.error('[sulaki]', e);
+      if (write && !warned) { warned = true; shell.notify({ level: 'error', text: 'No se pudo guardar. Lo reintentaremos con el próximo cambio.' }); }
+      if (!ui.loaded) set({ loaded: true });
+    }
+  }));
+  const commit = (next) => { model = next; title(); emit(); clearTimeout(timer); timer = setTimeout(() => { timer = null; sync(true); }, 700); };
+  const title = () => shell.window?.setTitle?.(model.dog.name ? `Sulaki: ${model.dog.name}` : 'Sulaki Traductor Canino');
+  sync(false);
+  const poll = setInterval(() => { if (document.visibilityState !== 'hidden' && !timer) sync(false); }, 30000);
+
+  // ── Voz: calla el micrófono mientras habla para no oírse a sí misma ───
+  let queue = Promise.resolve();
+  const aloud = (fn) => (queue = queue.then(async () => {
+    if (!alive) return;
+    ear.mute(true);
+    try { await fn(); } catch (e) { console.error('[sulaki]', e); } finally { ear.mute(false); }
+  }));
+
+  // ── Perro → humano ────────────────────────────────────────────────────
+  const gestures = () => ({ ...ui.seen, ...ui.gest }); // lo que marca la persona manda sobre la cámara
+  function show(ev) {
+    if (Date.now() - gestAt > 90e3) ui.gest = {};
+    if (Date.now() - ctxAt > 600e3) ui.ctx = '';
+    const samples = model.samples.map((s) => ({ ...s, emb: s.emb ? unpack(s.emb) : null }));
+    const r = interpret({ type: ev?.type, feats: ev?.feats, emb: ev?.emb, context: ui.ctx, gestures: gestures(), samples, dog: model.dog, cap: accuracy(model.samples).cap });
+    if (!r) return null;
+    const s = STATES[r.state], say = s.say[Math.floor(Math.random() * s.say.length)];
+    readAt = Date.now();
+    set({ read: { ...r, say, type: ev?.type || null, emb: ev?.emb || null }, asking: 'si', tab: 'hablar' });
+    log('perro', say);
+    if (cfg.voice) aloud(() => speak(`${r.level === 'baja' ? 'Creo que dice: ' : ''}${say}${s.care ? ' ' + s.tip : ''}`));
+    return ui.read;
+  }
+  function confirmAs(state) {
+    const r = ui.read; if (!r || ui.asking === 'hecho') return;
+    commit(merge({ ...model, samples: [...model.samples, { id: newId(), state, pred: r.state, type: r.type, t: Date.now(), emb: r.emb ? pack(Array.from(r.emb)) : null }] }, empty()));
+    set({ asking: 'hecho' });
+  }
+
+  // ── Micrófono ─────────────────────────────────────────────────────────
+  const levels = new Float32Array(60); let canvas = null;
+  function draw() {
+    if (!canvas || !canvas.clientWidth) return;
+    const d = globalThis.devicePixelRatio || 1, w = (canvas.width = canvas.clientWidth * d), H = (canvas.height = 48 * d), g = canvas.getContext('2d'), s = w / 60;
+    g.fillStyle = getComputedStyle(canvas).color;
+    levels.forEach((v, i) => { const y = Math.max(3 * d, Math.min(1, Math.sqrt(v) * 1.8) * H); g.fillRect(i * s + s * 0.2, (H - y) / 2, s * 0.6, y); });
+  }
+  const ear = new Ear({
+    onLevel: (v) => { levels.copyWithin(0, 1); levels[59] = v; draw(); },
+    onLive: (d) => { if ((d > 0.3) !== ui.heard) set({ heard: d > 0.3, status: d > 0.3 ? `Se oye a ${dogName()}…` : 'Escuchando…' }); },
+    onEvent: show,
+  });
+  const micError = (e) => (e.name === 'NotAllowedError' ? 'Sin permiso para usar el micrófono. Actívalo en los ajustes del equipo o del navegador.' : e.name === 'NotFoundError' ? 'No se encontró ningún micrófono.' : !navigator.mediaDevices ? 'El micrófono necesita una conexión segura (HTTPS).' : 'No se pudo iniciar la escucha. Vuelve a intentarlo.');
+  async function setListening(on) {
+    if (ui.busy) return;
+    set({ busy: true });
+    try {
+      if (on) { set({ status: 'Preparando el oído…' }); await ear.start(); if (!alive) return ear.stop(); set({ status: 'Escuchando…' }); }
+      else { ear.stop(); levels.fill(0); draw(); set({ status: 'Escucha en pausa.', heard: false }); }
+    } catch (e) { console.error('[sulaki]', e); ear.stop(); set({ status: micError(e) }); }
+    set({ busy: false, on: !!ear.on });
+  }
+  const onHide = () => { if (document.hidden) { if (ui.rec === 'on') cancelRec(); if (ear.on) setListening(false); stopCam(); } };
+  document.addEventListener('visibilitychange', onHide);
+
+  // ── Cámara: postura, cola y movimiento ────────────────────
+  const eye = new Eye();
+  function stopCam() { if (cam) { cam.getTracks().forEach((t) => t.stop()); cam = null; } if (video) { video.srcObject = null; video.remove(); video = null; } if (alive && (ui.cam || Object.keys(ui.seen).length)) set({ cam: false, camText: '', seen: {} }); }
+  const setGest = (g) => { gestAt = Date.now(); set({ gest: g }); };
+  const names = (g) => Object.entries(g).map(([p, v]) => (p === 'cola' ? 'cola ' : '') + GESTURES[p].o[v][0].toLowerCase()).join(', ');
+  async function startCam() {
+    if (ui.cam || ui.camText === 'Abriendo la cámara…') return;
+    set({ camText: 'Abriendo la cámara…' });
+    try {
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      if (!alive) { s.getTracks().forEach((t) => t.stop()); return; }
+      cam = s; video = Object.assign(document.createElement('video'), { playsInline: true, muted: true, className: 'tc-video', srcObject: s });
+      set({ cam: true, camText: 'Apunta a todo el cuerpo del perro, de lado.' }); await video.play();
+      const body = new Body(); let prev = null;
+      while (cam === s) {
+        const t = performance.now();
+        if (video.videoWidth) {
+          const r = await eye.look(video); if (cam !== s) break;
+          const seen = r.dog > 0.3 ? body.push(t, r.kp, video.videoWidth / video.videoHeight, r.posture) : body.push(t, [], 1, null);
+          if (r.posture && r.posture === prev) seen.postura = r.posture;
+          prev = r.posture;
+          const text = r.dog <= 0.3 ? 'Apunta a todo el cuerpo del perro, de lado.' : Object.keys(seen).length ? `Veo: ${names(seen)}.` : 'Veo un perro. Encuadra todo su cuerpo, de lado.';
+          if (text !== ui.camText || JSON.stringify(seen) !== JSON.stringify(ui.seen)) {
+            const news = ['cola', 'movimiento'].some((k) => seen[k] && seen[k] !== ui.seen[k]);
+            set({ seen, camText: text });
+            if (news && !ui.rec && Date.now() - readAt > LOOK_GAP) show(null);
+          }
+        }
+        await new Promise((k) => setTimeout(k, Math.max(20, 110 - (performance.now() - t))));
+      }
+    } catch (e) { console.error('[sulaki]', e); stopCam(); set({ cam: false, camText: e.name === 'NotAllowedError' ? 'Sin permiso para usar la cámara. Marca los gestos a mano.' : 'La cámara no está disponible. Marca los gestos a mano.' }); }
+  }
+
+  // ── Humano → perro ────────────────────────────────────────────────────
+  function tell(text, rec = null) {
+    const msg = String(text ?? '').trim().slice(0, 200), r = toDog(msg, model.dog); if (!r) return null;
+    lastRec = rec; set({ cue: { ...r, own: !!rec, heard: rec ? msg : '' }, err: '', guess: null }); log('humano', msg); play(r, rec && r.literal ? rec : null);
+    return r;
+  }
+  /** Orden fija: silbo propio y después la palabra que ya conoce. Así aprende el silbo por asociación. */
+  function play(r, own = null) {
+    aloud(async () => {
+      if (r.signal && cfg.sounds) { await whistle(r.signal); if (r.signal === 'jugar') await pant(); }
+      if (own) return playback(own);
+      const who = model.dog.name && !r.literal ? `${model.dog.name}, ` : '';
+      for (let i = 0; i < r.repeat && alive; i++) await speak(i ? r.cue : who + r.cue, r);
+    });
+  }
+  let recId = 0;
+  function cancelRec() { recId++; ear.recStop(); set({ rec: '' }); }
+  async function record() {
+    if (ui.rec === 'on') return finishRec();
+    if (ui.rec) return;
+    hush(); const id = ++recId; set({ rec: 'abre', err: '', guess: null });
+    try { await ear.recStart(finishRec); if (id !== recId || !ear.rec) return; set({ rec: 'on' }); }
+    catch (e) { console.error('[sulaki]', e); ear.close(); set({ rec: '', on: false, err: micError(e) }); }
+  }
+  async function finishRec() {
+    if (ui.rec !== 'on') return;
+    const id = recId, audio = trim(ear.recStop());
+    if (!audio) return set({ rec: '', err: 'No se oyó tu voz. Acerca el teléfono y vuelve a grabar.' });
+    set({ rec: 'traduce' });
+    try {
+      const r = await voice.transcribe(audio, Object.values(model.dog.cues)); if (!alive || id !== recId) return;
+      if (!r.text) set({ err: 'No se entendió el audio. Graba otra vez o escríbelo.' });
+      else if (r.sure) tell(r.text, audio);
+      else { lastRec = audio; set({ guess: r }); }
+    } catch (e) { console.error('[sulaki]', e); if (alive) set({ err: 'No se pudo traducir el audio en este equipo. Escribe el mensaje.' }); }
+    if (alive && id === recId) set({ rec: '' });
+  }
+
+  // ── Configuración, documentos y agente ────────────────────────────────
+  const offs = [];
+  const applyCfg = (c) => { cfg = { voice: c?.voice !== false, sounds: c?.sounds !== false }; if (!cfg.voice) hush(); emit(); };
+  if (shell.config?.get) { Promise.resolve(shell.config.get()).then((c) => alive && applyCfg(c)).catch((e) => console.error(e)); offs.push(shell.config.onChange?.(applyCfg)); }
+  if (shell.documents) {
+    offs.push(shell.documents.onSerialize?.(() => ({ model })));
+    // Restaurar es una decisión explícita: se marca como lo más reciente.
+    offs.push(shell.documents.onLoad?.((d) => { const m = clean(d?.model || d); m.dog.updatedAt = Date.now(); commit(m); }));
+  }
+  if (shell.agent?.register) {
+    const ctxIds = Object.keys(CONTEXTS), parts = Object.fromEntries(Object.entries(GESTURES).map(([k, g]) => [k, { type: 'string', enum: Object.keys(g.o) }]));
+    offs.push(shell.agent.register({
+      label: 'Sulaki Traductor Canino',
+      description: 'Interpreta el estado probable de un perro a partir de gestos y situación, y convierte frases humanas en señales que el perro puede entender. No diagnostica.',
+      tools: [
+        { name: 'INTERPRET_DOG', description: 'Interpreta al perro según la situación y los gestos observados. Devuelve estado, confianza y motivos.', inputSchema: { type: 'object', properties: { context: { type: 'string', enum: ctxIds }, gestures: { type: 'object', properties: parts } } } },
+        { name: 'SAY_TO_DOG', description: 'Convierte una frase humana en una señal y la dice en voz alta en este equipo.', inputSchema: { type: 'object', properties: { text: { type: 'string' } }, required: ['text'] } },
+        { name: 'SET_DOG_PROFILE', description: 'Cambia nombre, edad, raza, cuerpo o las palabras que el perro ya conoce.', inputSchema: { type: 'object', properties: { name: { type: 'string' }, age: { type: 'string', enum: ['adulto', 'cachorro'] }, breed: { type: 'string', enum: Object.keys(BREEDS) }, ...Object.fromEntries(Object.entries(MORPH).map(([k, v]) => [k, { type: 'string', enum: Object.keys(v) }])), cues: { type: 'object', properties: Object.fromEntries(INTENTS.map((i) => [i.id, { type: 'string' }])) } } } },
+      ],
+      getSnapshot: () => ({ version: APP_VERSION, dog: model.dog, confirmedReadings: model.samples.length, measuredAccuracy: accuracy(model.samples), scienceReviewed: REVIEWED, listening: ui.on, watching: ui.cam, context: ui.ctx || null, gestures: gestures(), lastReading: ui.read ? { state: ui.read.state, name: STATES[ui.read.state].name, confidence: ui.read.level, why: ui.read.why, tip: STATES[ui.read.state].tip } : null, contexts: Object.fromEntries(ctxIds.map((k) => [k, CONTEXTS[k].label])) }),
+      dispatchAction: async ({ type, payload }) => {
+        const p = payload && typeof payload === 'object' ? payload : {};
+        if (type === 'INTERPRET_DOG') {
+          if (p.context && !Object.hasOwn(CONTEXTS, p.context)) return { success: false, error: `Situación desconocida: ${p.context}` };
+          const g = Object.fromEntries(Object.entries(p.gestures || {}).filter(([k, v]) => Object.hasOwn(GESTURES, k) && Object.hasOwn(GESTURES[k].o, v)));
+          if (p.context) { ctxAt = Date.now(); set({ ctx: p.context }); }
+          if (Object.keys(g).length) setGest(g);
+          const r = show(null);
+          return r ? { success: true, message: `${STATES[r.state].name} (confianza ${r.level}). Por: ${r.why.join(', ')}. ${STATES[r.state].tip}` } : { success: false, error: 'Falta al menos una situación o un gesto.' };
+        }
+        if (type === 'SAY_TO_DOG') { const r = tell(p.text ?? ''); return r ? { success: true, message: `Señal «${r.cue}», tono ${r.toneName}. ${r.body}` } : { success: false, error: 'Falta el texto.' }; }
+        if (type === 'SET_DOG_PROFILE') { commit({ ...model, dog: { ...cleanDog({ ...p, cues: { ...model.dog.cues, ...(p.cues || {}) } }, model.dog), updatedAt: Date.now() } }); return { success: true, message: 'Perfil actualizado.' }; }
+        return { success: false, error: `Acción desconocida: ${type}` };
+      },
+    }));
+  }
+
+  // ── Interfaz ──────────────────────────────────────────────────────────
+  const btn = (label, onClick, cls = '', p = {}) => h('button', { type: 'button', className: `tc-btn ${cls}`, onClick, ...p }, label);
+  const chip = (label, on, onClick, key) => h('button', { key, type: 'button', className: 'tc-chip', 'aria-pressed': on, onClick }, label);
+
+  function Reading() {
+    const r = ui.read; if (!r) return null;
+    const s = STATES[r.state], [n, label] = LEVEL[r.level];
+    return h('div', { className: `tc-read${s.care ? ' tc-care' : ''}`, 'aria-live': 'polite' },
+      h('p', { className: 'tc-kind' }, `${r.type ? SOUNDS[r.type] : 'Gestos'} de ${dogName()}: ${s.name.toLowerCase()}`),
+      h('p', { className: 'tc-say' }, `«${r.say}»`),
+      h('p', { className: 'tc-conf' }, [1, 2, 3].map((i) => h('i', { key: i, className: i <= n ? 'on' : '' })), label),
+      h('p', { className: 'tc-why' }, `Por: ${r.why.join(', ') || 'indicios débiles'}.${r.alt && r.level !== 'alta' ? ` También podría ser: ${STATES[r.alt].name.toLowerCase()}.` : ''}`),
+      h('p', { className: 'tc-tip' }, s.tip),
+      ui.asking === 'hecho' ? h('p', { className: 'tc-note' }, `Anotado. Se tendrá en cuenta con ${dogName()}.`)
+        : ui.asking === 'otra' ? h('div', { className: 'tc-chips' }, Object.entries(STATES).filter(([k]) => k !== r.state).map(([k, v]) => chip(v.name, false, () => confirmAs(k), k)))
+          : h('div', { className: 'tc-chips' }, chip('Acertó', false, () => confirmAs(r.state), 'y'), chip('Era otra cosa', false, () => set({ asking: 'otra' }), 'n')));
+  }
+  function View() {
+    const box = React.useRef(null);
+    React.useEffect(() => { if (video && box.current) { box.current.append(video); video.play().catch(() => {}); } }, [ui.cam]);
+    return ui.cam ? h('div', { ref: box, className: 'tc-view' }) : null;
+  }
+  function Talk() {
+    const [txt, setTxt] = React.useState('');
+    const ref = React.useRef(null), end = React.useRef(null);
+    React.useEffect(() => { canvas = ref.current; draw(); const o = new ResizeObserver(draw); o.observe(ref.current); return () => { o.disconnect(); canvas = null; }; }, []);
+    React.useEffect(() => { const e = end.current; if (e) e.scrollTop = e.scrollHeight; }, [ui.log.length]);
+    const n = Object.keys(ui.gest).length, c = ui.cue, g = ui.guess;
+    return h('div', { className: 'tc-two' },
+      h('section', { className: 'tc-card' },
+        h('h2', null, 'Tu perro dice'),
+        h(View),
+        ui.camText && h('p', { className: 'tc-status', role: 'status', 'data-t': 'cam' }, ui.camText),
+        h('canvas', { ref, className: 'tc-wave', 'aria-hidden': true }),
+        h('p', { className: 'tc-status', role: 'status', 'data-t': 'ear' }, ui.status),
+        h(Reading),
+        h('div', { className: 'tc-row' },
+          btn(ui.on ? 'Dejar de escuchar' : 'Escuchar', () => setListening(!ui.on), ui.on ? '' : 'tc-main', { disabled: ui.busy || !!ui.rec, 'data-t': 'listen' }),
+          btn(ui.cam ? 'Dejar de mirar' : 'Mirar', () => (ui.cam ? stopCam() : startCam()), ui.cam ? '' : 'tc-main', { 'data-t': 'look' })),
+        h('label', { className: 'tc-f' }, '¿Qué está pasando?',
+          h('select', { value: ui.ctx, 'data-t': 'ctx', onChange: (e) => { ctxAt = Date.now(); set({ ctx: e.target.value }); } }, h('option', { value: '' }, 'No lo sé'), Object.entries(CONTEXTS).map(([k, v]) => h('option', { key: k, value: k }, v.label)))),
+        btn(n ? `Gestos marcados a mano (${n})` : 'Marcar gestos a mano', () => set({ tab: 'gestos' }), 'tc-fit')),
+      h('section', { className: 'tc-card' },
+        h('h2', null, 'Tú le dices'),
+        c && h('div', { className: 'tc-cue', 'aria-live': 'polite' }, c.heard && h('p', { className: 'tc-note' }, `Entendí: «${c.heard}»`), h('p', { className: 'tc-kind' }, `Tono ${c.toneName}`), h('p', { className: 'tc-say' }, `«${c.cue}»`), h('p', null, c.body), c.note && h('p', { className: 'tc-note' }, c.note),
+          h('div', { className: 'tc-chips' }, chip('Repetir', false, () => play(c, c.literal ? lastRec : null), 'r'), c.own && lastRec && !c.literal && chip('Repetir con mi voz', false, () => play({ ...c, repeat: 1 }, lastRec), 'v'))),
+        btn(ui.rec === 'on' ? 'Detener y traducir' : ui.rec === 'traduce' ? 'Traduciendo tu audio…' : ui.rec ? 'Abriendo el micrófono…' : 'Grabar un audio', record, `tc-main${ui.rec === 'on' ? ' tc-rec' : ''}`, { disabled: ui.busy || (!!ui.rec && ui.rec !== 'on'), 'data-t': 'rec' }),
+        ui.rec === 'on' && h('p', { className: 'tc-note', role: 'status' }, `Habla ahora. Se detiene a los ${MAX_REC} segundos.`),
+        ui.rec === 'traduce' && !voice.used && h('p', { className: 'tc-note', role: 'status' }, 'La primera vez se prepara el dictado de este equipo y tarda un poco más.'),
+        g && h('div', { className: 'tc-cue' }, h('p', { className: 'tc-kind' }, 'No se oyó bien. ¿Qué dijiste?'), h('div', { className: 'tc-chips' }, [g.maybe, g.text].filter((t, i, a) => t && a.indexOf(t) === i).map((t) => chip(`«${t}»`, false, () => tell(t, lastRec), t)), chip('Grabar otra vez', false, record, '_'))),
+        h('form', { className: 'tc-row', onSubmit: (e) => { e.preventDefault(); if (tell(txt)) setTxt(''); } },
+          h('input', { value: txt, onChange: (e) => setTxt(e.target.value), maxLength: 200, placeholder: 'O escribe algo para tu perro', 'aria-label': 'Mensaje para tu perro', autoComplete: 'off' }),
+          h('button', { className: 'tc-btn tc-fit' }, 'Decir')),
+        ui.err && h('p', { className: 'tc-err', role: 'alert' }, ui.err),
+        h('div', { className: 'tc-log', ref: end }, ui.log.length ? ui.log.map((l) => h('p', { key: l.id, className: `tc-${l.who}` }, l.text)) : h('p', { className: 'tc-note' }, 'La conversación aparece aquí y no se guarda.'))));
+  }
+  function Gestures() {
+    return h('section', { className: 'tc-card tc-wide' },
+      h('h2', null, '¿Qué ves en su cuerpo?'),
+      h('p', { className: 'tc-note' }, 'La cámara reconoce la postura, la altura de la cola y el movimiento. La reverencia, las orejas, la boca y la mirada las marcas tú. Lo que marcas aquí manda durante 90 segundos.'),
+      limits(model.dog).map((t) => h('p', { key: t, className: 'tc-note' }, t)),
+      Object.entries(GESTURES).map(([p, d]) => h('fieldset', { key: p }, h('legend', null, d.label), h('div', { className: 'tc-chips' }, Object.entries(d.o).map(([k, [t]]) => chip(t, ui.gest[p] === k, () => { const g = { ...ui.gest }; if (g[p] === k) delete g[p]; else g[p] = k; setGest(g); }, k))))),
+      h('div', { className: 'tc-row tc-foot' }, btn('Borrar', () => setGest({})), btn('Interpretar', () => { if (!show(null)) shell.notify({ level: 'info', text: 'Marca al menos un gesto, o elige la situación en Conversar.' }); }, 'tc-main')));
+  }
+  function Dog() {
+    const [d, setD] = React.useState(model.dog);
+    const n = model.samples.length, a = accuracy(model.samples), [ask, setAsk] = React.useState(false);
+    React.useEffect(() => { setD(model.dog); }, [model.dog.updatedAt]);
+    return h('form', { className: 'tc-card tc-wide', onSubmit: (e) => { e.preventDefault(); commit({ ...model, dog: { ...cleanDog(d), updatedAt: Date.now() } }); shell.notify({ level: 'success', text: 'Perfil guardado.' }); } },
+      h('h2', null, 'Perfil'),
+      h('div', { className: 'tc-grid' },
+        h('label', { className: 'tc-f' }, 'Nombre', h('input', { name: 'nombre', value: d.name, maxLength: 24, onChange: (e) => setD({ ...d, name: e.target.value }) })),
+        h('label', { className: 'tc-f' }, 'Edad', h('select', { value: d.age, onChange: (e) => setD({ ...d, age: e.target.value }) }, h('option', { value: 'adulto' }, 'Adulto'), h('option', { value: 'cachorro' }, 'Cachorro (menos de un año)'))),
+        h('label', { className: 'tc-f' }, 'Raza', h('select', { value: d.breed, 'data-t': 'breed', onChange: (e) => { const b = BREEDS[e.target.value]; setD({ ...d, breed: e.target.value, ...(b ? Object.fromEntries(Object.keys(MORPH).map((k) => [k, b[k]])) : {}) }); } }, h('option', { value: '' }, 'Sin indicar'), Object.entries(BREEDS).map(([k, b]) => h('option', { key: k, value: k }, b.name)))),
+        [['size', 'Tamaño'], ['ears', 'Orejas'], ['tail', 'Cola'], ['skull', 'Hocico']].map(([k, t]) => h('label', { key: k, className: 'tc-f' }, t, h('select', { value: d[k], onChange: (e) => setD({ ...d, [k]: e.target.value }) }, Object.entries(MORPH[k]).map(([v, n]) => h('option', { key: v, value: v }, n)))))),
+      BREEDS[d.breed]?.origin && h('p', { className: 'tc-note' }, `${BREEDS[d.breed].name}. Origen: ${BREEDS[d.breed].origin}. Función original: ${BREEDS[d.breed].job}.`),
+      limits(d).map((t) => h('p', { key: t, className: 'tc-note' }, t)),
+      h('h2', null, 'Palabras que ya conoce'),
+      h('p', { className: 'tc-note' }, 'Si usas otra palabra, escríbela. La app dirá la tuya.'),
+      h('div', { className: 'tc-grid' }, INTENTS.map((i) => h('label', { key: i.id, className: 'tc-f' }, i.cue.replace(/[¡!]/g, ''), h('input', { name: i.id, placeholder: i.cue, maxLength: 30, value: d.cues[i.id] || '', onChange: (e) => setD({ ...d, cues: { ...d.cues, [i.id]: e.target.value } }) })))),
+      h('div', { className: 'tc-row' }, h('button', { className: 'tc-btn tc-main tc-fit' }, 'Guardar')),
+      h('h2', null, 'Lo aprendido'),
+      h('p', { className: 'tc-note' }, n ? `${n} ${n > 1 ? 'lecturas confirmadas' : 'lectura confirmada'}. Ajustan las siguientes.` : 'Aún no hay lecturas confirmadas. Responde «Acertó» o «Era otra cosa» después de cada lectura.'),
+      a.n > 0 && h('p', { 'data-t': 'acc' }, `Acierto con ${dogName()}: ${a.hits} de ${a.n}${a.n < 8 ? '. Son pocas respuestas para sacar conclusiones.' : a.cap ? '. Es bajo: por ahora todas las lecturas saldrán con confianza baja.' : '.'}`),
+      n > 0 && (ask ? h('div', { className: 'tc-row' }, btn('Cancelar', () => setAsk(false), 'tc-fit'), btn(`Borrar ${n} para todo el equipo`, () => { commit({ ...model, samples: [], clearedAt: Date.now() }); setAsk(false); }, 'tc-danger tc-fit')) : btn('Borrar lo aprendido', () => setAsk(true), 'tc-fit')),
+      h('p', { className: 'tc-note' }, 'La app interpreta emociones probables, no pensamientos. No sustituye a un veterinario ni a un educador canino, y no sirve para decidir si es seguro acercarse a un perro.'),
+      h('p', { className: 'tc-note' }, 'El sonido y la imagen del perro se analizan en este equipo y no se envían. Tu grabación también se transcribe aquí y no se guarda. Al confirmar un sonido se guarda en el documento una huella numérica, no el audio. La voz que oyes es la del sistema; en algunos navegadores se genera en internet.'));
+  }
+  function Science() {
+    const day = new Date(`${REVIEWED}T12:00:00`).toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'numeric' });
+    return h('section', { className: 'tc-card tc-wide' },
+      h('h2', null, 'En qué se basa'),
+      h('p', null, 'Los perros no tienen un idioma con palabras. La app interpreta su estado probable y convierte tus mensajes en señales que pueden aprender.'),
+      h('p', { className: 'tc-note' }, `Evidencia revisada el ${day}. Cada versión nueva incorpora los estudios que cambian alguna regla.`),
+      h('ul', { className: 'tc-ev' }, EVIDENCE.map(([claim, use, grade, cite, doi]) => h('li', { key: doi }, h('p', { className: 'tc-kind' }, claim), h('p', null, use), h('p', { className: 'tc-note' }, `${GRADE[grade]}. `, h('a', { href: `https://doi.org/${doi}`, target: '_blank', rel: 'noopener noreferrer' }, cite))))));
+  }
+  const TABS = [['hablar', 'Conversar', Talk], ['gestos', 'Gestos', Gestures], ['perro', 'Mi perro', Dog], ['ciencia', 'Ciencia', Science]];
+  function Component() {
+    const [, force] = React.useState(0);
+    React.useEffect(() => { subs.add(force); force((n) => n + 1); return () => subs.delete(force); }, []);
+    const body = React.useRef(null);
+    // Una lectura nueva o un cambio de pestaña se ve desde arriba: un aviso nunca queda cortado.
+    React.useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [ui.tab, ui.read]);
+    const Tab = TABS.find(([k]) => k === ui.tab)[2];
+    return h('div', { className: 'kimos-sulaki' },
+      h('header', { className: 'tc-hd' },
+        h('div', { className: 'tc-title' }, h('span', null, model.dog.name || 'Sulaki'), h('span', { className: 'tc-ver', title: `Sulaki Traductor Canino v${APP_VERSION}` }, `v${APP_VERSION}`)),
+        h('div', { className: 'tc-tabs', role: 'tablist' }, TABS.map(([k, t]) => h('button', { key: k, type: 'button', role: 'tab', 'aria-selected': ui.tab === k, onClick: () => set({ tab: k }) }, t))),
+        h('div', { className: 'tc-act' }, btn(cfg.voice ? 'Voz activada' : 'Voz apagada', () => applyCfg({ ...cfg, voice: !cfg.voice }), 'tc-sm', { 'aria-pressed': cfg.voice }))),
+      h('div', { className: 'tc-body', ref: body }, h(Tab)));
+  }
+
+  return {
+    Component,
+    unmount() {
+      alive = false; recId++; clearInterval(poll); hush(); ear.close(); stopCam(); voice.close(); closeAudio();
+      document.removeEventListener('visibilitychange', onHide);
+      offs.forEach((f) => typeof f === 'function' && f()); subs.clear();
+      if (timer) { clearTimeout(timer); sync(true); } // no perder el último cambio
+    },
+  };
+}

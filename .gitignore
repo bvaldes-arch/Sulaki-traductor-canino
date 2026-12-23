@@ -1,0 +1,8 @@
+node_modules/
+host/www/
+*.kapp
+*.apk
+android/local.properties
+android/.gradle/
+android/**/build/
+entrega/
