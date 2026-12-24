@@ -2,7 +2,7 @@
 
 Traductor e intercomunicador en tiempo real entre perros y personas, por voz y por texto. Un mismo código da la app de KIMOS (`.kapp`) y la de Android (`.apk`).
 
-**Versión actual: 1.2.0**
+**Versión actual: 1.3.0**
 
 > Interpreta, no traduce palabra por palabra: no hay evidencia de que los perros tengan un idioma. No diagnostica, ni sirve para decidir si es seguro que alguien, sobre todo un niño, se acerque a un perro.
 
@@ -13,6 +13,7 @@ Traductor e intercomunicador en tiempo real entre perros y personas, por voz y p
 | **Conversar** | «Escuchar» y «Mirar» funcionan a la vez: cuenta en voz alta y en texto lo que hace el perro y lo que puede significar («Luna mueve la cola y está de pie. Puede que diga…»), con su confianza y sus motivos. Tú escribes o grabas un audio, y suena como silbo propio, palabra y tono, con el gesto que debes hacer |
 | **Gestos** | Marcar a mano lo que la cámara no reconoce: orejas, boca, mirada y reverencia |
 | **Mis perros** | Hasta 12 perros, cada uno con su nombre, sexo, edad, raza, cuerpo, palabras y aprendizaje. La cámara o una foto dan la raza o la referencia más cercana |
+| **App Android** (botón superior, solo en KIMOS) | Descargar el APK, o escanear un código QR desde el teléfono |
 | **Ciencia** | En qué estudio se apoya cada regla y con qué solidez |
 
 El perro no nace entendiendo los silbos: los aprende porque cada uno suena siempre igual, justo antes de una palabra que ya conoce.
@@ -59,7 +60,7 @@ El perro no nace entendiendo los silbos: los aprende porque cada uno suena siemp
 ## Seguridad y privacidad
 
 - Sonido, imagen, fotos y grabaciones se analizan en el equipo y no se guardan. Al confirmar una lectura se guarda una huella numérica de 1 KB (máximo 120 por perro y 360 en total).
-- En KIMOS, el modelo de dictado (38 MB) se descarga una vez de una versión fija de este repositorio y se comprueba su huella SHA-256. Es la única descarga; la voz nunca se envía.
+- En KIMOS, el modelo de dictado (38 MB) se descarga una vez de una versión fija de este repositorio y se comprueba su huella SHA-256. Es la única descarga automática; la voz nunca se envía.
 - El APK lo lleva dentro y no pide permiso de internet. La página lleva una política de contenido estricta: sin código remoto ni generado al vuelo.
 - En el navegador, la voz que oyes es la del sistema; algunos navegadores la generan en internet. La app prefiere una voz instalada.
 
@@ -85,6 +86,8 @@ node tools/publicar-en-kimos-packages.mjs <clon>     # copia la app a kimos-pack
 npm run vigilar                                      # estudios nuevos
 ```
 
+**Publicar el APK.** El botón de KIMOS apunta a `releases/latest`. Cada versión se publica como Release de este repositorio con el archivo llamado siempre `sulaki-traductor-canino.apk`, y firmado siempre con la misma clave: con otra, Android rechaza la actualización. La clave no está en el repositorio.
+
 `ml/` guarda los programas con los que se entrenaron y midieron los modelos; los datos no se incluyen.
 
 ## Licencias
@@ -95,6 +98,7 @@ Cada modelo y motor lleva la suya en `assets/ia/LICENCIA.txt`. Antes de vender h
 
 | Versión | Cambios |
 |---|---|
+| **1.3.0** | Desde KIMOS se descarga la app para Android, con botón y código QR. |
 | **1.2.0** | La cámara reconoce también las 12 razas que faltaban: ya son las 124 de la lista. |
 | **1.1.0** | Varios perros, raza o referencia más cercana por cámara o foto, y relato en voz alta de movimientos, gestos y sonidos. |
 | **1.0.1** | El paquete de KIMOS baja de 75 a 19 MB: el modelo de dictado se descarga una sola vez, verificado. Si no se puede, la persona elige el mensaje a mano. |

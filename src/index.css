@@ -30,7 +30,12 @@
 .kimos-sulaki .tc-tabs { display: flex; gap: 2px; padding: 4px; border-radius: var(--tc-r); background: var(--tc-silver); }
 .kimos-sulaki .tc-tabs button { border: 0; background: none; min-height: 36px; padding: 0 16px; border-radius: calc(var(--tc-r) - 2px); font-weight: 500; color: var(--tc-muted); cursor: pointer; white-space: nowrap; }
 .kimos-sulaki .tc-tabs button[aria-selected=true] { background: var(--tc-bg); color: var(--tc-fg); box-shadow: var(--tc-sh); }
-.kimos-sulaki .tc-act { display: flex; justify-content: flex-end; }
+.kimos-sulaki .tc-act { display: flex; justify-content: flex-end; gap: 8px; }
+.kimos-sulaki .tc-apk { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 20px; align-items: center; }
+.kimos-sulaki .tc-dl { display: grid; place-items: center; text-align: center; text-decoration: none; color: var(--tc-accent-fg); }
+.kimos-sulaki .tc-qr { display: grid; gap: 6px; text-align: center; }
+.kimos-sulaki .tc-qr svg { width: 100%; max-width: 176px; margin: auto; display: block; border-radius: var(--tc-r); }
+.kimos-sulaki .tc-ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 .kimos-sulaki .tc-body { flex: 1; min-height: 0; overflow: auto; padding: 16px; }
 .kimos-sulaki .tc-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; max-width: 1080px; margin: auto; }
 .kimos-sulaki .tc-card { background: var(--tc-glass); backdrop-filter: blur(10px); border: 1px solid var(--tc-soft); border-radius: calc(var(--tc-r) + 4px); box-shadow: var(--tc-sh); padding: 18px; display: grid; gap: 14px; min-width: 0; }
@@ -90,4 +95,5 @@
   .kimos-sulaki .tc-sm { min-height: 44px; }
   .kimos-sulaki .tc-two { grid-template-columns: minmax(0, 1fr); }
 }
+@container (max-width: 480px) { .kimos-sulaki .tc-apk { grid-template-columns: minmax(0, 1fr); } .kimos-sulaki .tc-hd { padding-inline: 12px; } .kimos-sulaki .tc-sm { padding-inline: 10px; } }
 @media (max-width: 480px) { .kimos-sulaki .tc-tabs button { flex: 1 1 auto; padding-inline: 6px; } }

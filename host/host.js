@@ -6,6 +6,7 @@ theme(); dark.addEventListener('change', theme);
 let t;
 function notify({ text }) { document.getElementById('toast')?.remove(); const e = Object.assign(document.createElement('div'), { id: 'toast', textContent: text }); e.setAttribute('role', 'status'); document.body.append(e); clearTimeout(t); t = setTimeout(() => e.remove(), 3500); }
 const shell = {
+  standalone: true, // ya es la app del teléfono: no ofrece descargar el APK
   app: { appId: 'sulaki-traductor-canino', instanceId: 'local', teamId: 'local' },
   window: { setTitle: (x) => { document.title = x; } },
   notify,

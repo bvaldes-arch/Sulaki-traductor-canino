@@ -9,10 +9,11 @@ import { whistle, pant, trim, playback, close as closeAudio } from './sounds.js'
 import { BREEDS, CLASSES, MORPH, limits, guess, another } from './razas.js';
 import { News, who, tellReading, tellPose, scene } from './relato.js';
 import { EVIDENCE, GRADE, REVIEWED } from './ciencia.js';
+import { APK_URL, QR } from './movil.js';
 import { MAX_DOGS, blank, clean, cleanDog, empty, live, merge, sign, pack, unpack, accuracy } from './model.js';
 
 // Mantener en sincronía con manifest.json (y con el catálogo raíz).
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 const LEVEL = { baja: [1, 'Confianza baja'], media: [2, 'Confianza media'], alta: [3, 'Confianza alta'] };
 const LOOK_GAP = 6e3; // silencio mínimo entre dos relatos de la cámara: mientras habla no puede oír al perro
 const LOOKS = 5; // cuadros para reconocer la raza
@@ -430,6 +431,23 @@ export default function mount(shell) {
       h('p', { className: 'tc-note' }, `Evidencia revisada el ${day}. Cada versión nueva incorpora los estudios que cambian alguna regla.`),
       h('ul', { className: 'tc-ev' }, EVIDENCE.map(([claim, use, grade, cite, doi]) => h('li', { key: doi }, h('p', { className: 'tc-kind' }, claim), h('p', null, use), h('p', { className: 'tc-note' }, `${GRADE[grade]}. `, h('a', { href: `https://doi.org/${doi}`, target: '_blank', rel: 'noopener noreferrer' }, cite))))));
   }
+  /** Solo en KIMOS: el APK no se ofrece a sí mismo. */
+  function Mobile() {
+    const step = (t) => h('li', { key: t }, t);
+    return h('section', { className: 'tc-card tc-wide', 'data-t': 'movil' },
+      h('h2', null, 'Sulaki en tu teléfono Android'),
+      h('p', null, 'La misma app, sin conexión: dictado, cámara y sonido funcionan dentro del teléfono.'),
+      h('div', { className: 'tc-apk' },
+        h('div', { className: 'tc-stack' },
+          h('a', { className: 'tc-btn tc-main tc-dl', href: APK_URL, target: '_blank', rel: 'noopener noreferrer', 'data-t': 'apk' }, 'Descargar para Android'),
+          h('p', { className: 'tc-note' }, 'Archivo APK de unos 62 MB, desde GitHub. Necesita Android 8 o posterior. No sirve para iPhone.')),
+        h('div', { className: 'tc-qr' },
+          h('svg', { viewBox: `-4 -4 ${QR.n + 8} ${QR.n + 8}`, role: 'img', 'aria-label': 'Código QR para descargar la app en el teléfono', shapeRendering: 'crispEdges' }, h('rect', { x: -4, y: -4, width: QR.n + 8, height: QR.n + 8, fill: '#fff' }), h('path', { d: QR.d, fill: '#000' })),
+          h('p', { className: 'tc-note' }, 'O escanéalo con la cámara del teléfono.'))),
+      h('h2', null, 'Cómo instalarla'),
+      h('ol', { className: 'tc-ol' }, ['Descárgala en el teléfono y abre el archivo.', 'Si Android lo pide, permite instalar apps desde tu navegador. Puedes quitar ese permiso después.', 'Abre Sulaki y acepta el micrófono y la cámara.'].map(step)),
+      h('p', { className: 'tc-note' }, 'El teléfono guarda sus propios datos: tus perros de KIMOS no se copian. Para actualizarla, descárgala de nuevo e instálala encima.'));
+  }
   const TABS = [['hablar', 'Conversar', Talk], ['gestos', 'Gestos', Gestures], ['perro', 'Mis perros', Dogs], ['ciencia', 'Ciencia', Science]];
   function Component() {
     const [, force] = React.useState(0);
@@ -437,12 +455,12 @@ export default function mount(shell) {
     const body = React.useRef(null);
     // Una lectura nueva o un cambio de pestaña se ve desde arriba: un aviso nunca queda cortado.
     React.useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [ui.tab, ui.tab === 'hablar' && ui.read]);
-    const Tab = TABS.find(([k]) => k === ui.tab)[2];
+    const Tab = ui.tab === 'movil' ? Mobile : TABS.find(([k]) => k === ui.tab)[2];
     return h('div', { className: 'kimos-sulaki' },
       h('header', { className: 'tc-hd' },
         h('div', { className: 'tc-title' }, h('span', null, dog().name || 'Sulaki'), h('span', { className: 'tc-ver', title: `Sulaki Traductor Canino v${APP_VERSION}` }, `v${APP_VERSION}`)),
         h('div', { className: 'tc-tabs', role: 'tablist' }, TABS.map(([k, t]) => h('button', { key: k, type: 'button', role: 'tab', 'aria-selected': ui.tab === k, onClick: () => { flush(); set({ tab: k }); } }, t))),
-        h('div', { className: 'tc-act' }, btn(cfg.voice ? 'Voz activada' : 'Voz apagada', () => applyCfg({ ...cfg, voice: !cfg.voice }), 'tc-sm', { 'aria-pressed': cfg.voice }))),
+        h('div', { className: 'tc-act' }, !shell.standalone && btn('App Android', () => { flush(); set({ tab: 'movil' }); }, 'tc-sm', { 'aria-pressed': ui.tab === 'movil', 'data-t': 'android' }), btn(cfg.voice ? 'Voz activada' : 'Voz apagada', () => applyCfg({ ...cfg, voice: !cfg.voice }), 'tc-sm', { 'aria-pressed': cfg.voice }))),
       h('div', { className: 'tc-body', ref: body }, h(Tab)));
   }
 
