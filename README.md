@@ -86,7 +86,7 @@ node tools/publicar-en-kimos-packages.mjs <clon>     # copia la app a kimos-pack
 npm run vigilar                                      # estudios nuevos
 ```
 
-**Publicar el APK.** El botón de KIMOS apunta a `releases/latest`. Cada versión se publica como Release de este repositorio con el archivo llamado siempre `sulaki-traductor-canino.apk`, y firmado siempre con la misma clave: con otra, Android rechaza la actualización. La clave no está en el repositorio.
+**Publicar el APK.** El botón de KIMOS descarga `sulaki-traductor-canino.apk` de la rama `descargas`, que contiene solo la última versión. El APK se firma siempre con la misma clave: con otra, Android rechaza la actualización. La clave no está en el repositorio.
 
 `ml/` guarda los programas con los que se entrenaron y midieron los modelos; los datos no se incluyen.
 
